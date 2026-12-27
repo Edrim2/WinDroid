@@ -16,7 +16,7 @@ import { StartMenu } from "./components/StartMenu";
 import { Taskbar } from "./components/Taskbar";
 import { WindowFrame } from "./components/WindowFrame";
 import { App as CapacitorApp } from "@capacitor/app";
-import { StatusBar } from "@capacitor/status-bar";
+import { StatusBar, Style } from "@capacitor/status-bar";
 import { Capacitor } from "@capacitor/core";
 import { launchExe } from "./runtime/WineBridge";
 import { useSettings } from "./runtime/useSettings";
@@ -40,6 +40,7 @@ export default function App() {
   const [power, setPower] = useState<PowerState>("on");
   const [windows, setWindows] = useState<WindowState[]>([]);
   const [startOpen, setStartOpen] = useState(false);
+  const [startFocus, setStartFocus] = useState(false);
   const [taskViewOpen, setTaskViewOpen] = useState(false);
   const [clockOpen, setClockOpen] = useState(false);
   const [selectedIcon, setSelectedIcon] = useState<string | null>(null);
@@ -54,9 +55,12 @@ export default function App() {
   }, [settings.accent]);
 
   useEffect(() => {
-    if (Capacitor.isNativePlatform()) {
-      void StatusBar.setOverlaysWebView({ overlay: true }).catch(() => undefined);
-    }
+    if (!Capacitor.isNativePlatform()) return;
+    // NÃO sobrepor a status bar: o topo das janelas (arrastar/minimizar/maximizar/fechar)
+    // precisa ficar abaixo da barra de status e da câmera para receber os toques.
+    void StatusBar.setOverlaysWebView({ overlay: false }).catch(() => undefined);
+    void StatusBar.setStyle({ style: Style.Dark }).catch(() => undefined);
+    void StatusBar.setBackgroundColor({ color: "#020a16" }).catch(() => undefined);
   }, []);
 
   const notify = useCallback((text: string) => {
@@ -117,24 +121,29 @@ export default function App() {
         }
       }
 
-      const narrow = window.innerWidth < 620;
       zRef.current += 1;
       const id = `win-${idRef.current++}`;
-      const maxW = Math.max(280, window.innerWidth - 16);
-      const maxH = Math.max(280, window.innerHeight - 70);
+      const vw = window.innerWidth;
+      const taskbar = 58;
+      const maxW = Math.max(260, vw - 16);
+      // O desktop visível termina no topo da barra de tarefas.
+      const maxH = Math.max(220, window.innerHeight - taskbar - 20);
       const width = Math.min(def.defaultWidth, maxW);
       const height = Math.min(def.defaultHeight, maxH);
+      const cascade = (windows.length % 5) * 14;
+      const x = Math.max(8, Math.min(Math.round((vw - width) / 2) + cascade - 28, vw - width - 8));
+      const y = Math.max(8, Math.min(8 + cascade, window.innerHeight - taskbar - height - 8));
       const win: WindowState = {
         id,
         appId,
         title: def.name,
-        x: Math.max(8, Math.round((window.innerWidth - width) / 2)),
-        y: Math.max(8, Math.round((window.innerHeight - 70 - height) / 2)),
+        x,
+        y,
         width,
         height,
         z: zRef.current,
         minimized: false,
-        maximized: narrow,
+        maximized: false,
         payload
       };
       setWindows((prev) => [...prev, win]);
@@ -152,6 +161,18 @@ export default function App() {
 
   const toggleMaximize = useCallback((id: string) => {
     setWindows((prev) => prev.map((w) => (w.id === id ? { ...w, maximized: !w.maximized } : w)));
+  }, []);
+
+  const resizeWindow = useCallback((id: string, width: number, height: number) => {
+    setWindows((prev) =>
+      prev.map((w) => (w.id === id ? { ...w, width, height } : w))
+    );
+  }, []);
+
+  const restoreAndMoveWindow = useCallback((id: string, x: number, y: number) => {
+    setWindows((prev) =>
+      prev.map((w) => (w.id === id ? { ...w, maximized: false, x, y } : w))
+    );
   }, []);
 
   const handleLaunchExe = useCallback(
@@ -325,6 +346,8 @@ export default function App() {
             active={focused?.id === win.id}
             onFocus={() => focusWindow(win.id)}
             onMove={(x, y) => moveWindow(win.id, x, y)}
+            onResize={(w, h) => resizeWindow(win.id, w, h)}
+            onRestoreAndMove={(x, y) => restoreAndMoveWindow(win.id, x, y)}
             onMinimize={() => minimizeWindow(win.id)}
             onToggleMaximize={() => toggleMaximize(win.id)}
             onClose={() => closeWindow(win.id)}
@@ -336,8 +359,12 @@ export default function App() {
       {startOpen && (
         <StartMenu
           light={!settings.darkTaskbar}
+          autoFocusSearch={startFocus}
           onOpenApp={openApp}
-          onClose={() => setStartOpen(false)}
+          onClose={() => {
+            setStartOpen(false);
+            setStartFocus(false);
+          }}
           onPower={handlePower}
         />
       )}
@@ -479,11 +506,13 @@ export default function App() {
         focusedId={focused?.id ?? null}
         onStart={() => {
           setStartOpen((v) => !v);
+          setStartFocus(false);
           setClockOpen(false);
           setTaskViewOpen(false);
         }}
         onSearch={() => {
           setStartOpen(true);
+          setStartFocus(true);
           setClockOpen(false);
           setTaskViewOpen(false);
         }}

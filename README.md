@@ -7,8 +7,8 @@ Interface **Windows 10 Enterprise LTSC** para Android, com gerenciador de janela
 ## Recursos
 
 - Área de trabalho com papéis de parede estilo LTSC, atalhos, menu de contexto (toque longo ou botão direito) e marca d'água de build.
-- Gerenciador de janelas com arrastar, minimizar, maximizar/restaurar, fechar, foco e integração com a barra de tarefas (em telas estreitas as janelas abrem maximizadas).
-- Menu Iniciar estilo LTSC (lista de aplicativos, pesquisa, trilha lateral, bloquear/reiniciar/desligar).
+- Gerenciador de janelas com **arrastar pelo título**, **redimensionar** (borda direita, inferior e canto), **duplo toque** no título para maximizar/restaurar, **arrastar janela maximizada** para restaurá-la, minimizar, fechar, foco e integração com a barra de tarefas.
+- Menu Iniciar estilo LTSC (lista de aplicativos, pesquisa sem acento com sinônimos, trilha lateral, bloquear/reiniciar/desligar).
 - Barra de tarefas com Iniciar, Pesquisar, Modo de Tarefas, aplicativos fixados/abertos, bandeja e painel de relógio/ações rápidas.
 - Tela de inicialização, bloqueio e desligamento.
 - Aplicativos internos:
@@ -46,19 +46,22 @@ npm run dev            # prévia no navegador em http://127.0.0.1:5175
 npm run build          # type-check + bundle de produção em dist/
 ```
 
+### Instalar o APK
+
+O APK de depuração fica em `/root/projects/WinDroid-debug.apk` (fora do repositório) e também em `android/app/build/outputs/apk/debug/app-debug.apk`. Envie para o celular, permita "instalar apps desconhecidos" e abra o arquivo. Para atualizar, basta instalar por cima (mesma assinatura).
+
 ### Gerar o APK
 
-É necessário ter **JDK 17+** e **Android SDK (platform 34/35 + build-tools)** instalados, com `ANDROID_HOME` configurado.
+É necessário ter **JDK 17+** e **Android SDK (platform 34 + build-tools 34)** instalados, com `ANDROID_HOME` configurado.
 
 ```bash
 npm run android:sync
-cd android
-./gradlew assembleDebug
+./scripts/build-apk.sh debug     # ou: release
 ```
 
 O APK será gerado em `android/app/build/outputs/apk/debug/app-debug.apk`.
 
-> Neste ambiente de desenvolvimento não há JDK/NDK instalados, então o projeto web e a estrutura Android estão completos, mas a compilação do APK precisa ser feita em uma máquina com Android SDK.
+Em máquinas **x86_64** com SDK normal, `./gradlew assembleDebug` funciona direto. Neste ambiente (Ubuntu **arm64**), o `aapt2`/`zipalign` do SDK são binários x86_64 e rodam via `qemu-x86_64-static` com um sysroot em `/opt/amd64-root`; o script `scripts/build-apk.sh` já passa `-Pandroid.aapt2FromMavenOverride` apontando para o wrapper.
 
 ## Integração com Wine + Box64 (fase 2)
 

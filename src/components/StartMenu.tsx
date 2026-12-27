@@ -1,25 +1,44 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   CirclePower,
   FileText,
   Folder,
-  Image,
   Lock,
   RotateCcw,
   Search,
-  Settings
+  Settings,
+  X
 } from "lucide-react";
 import { APP_ORDER, APP_REGISTRY } from "../config/apps";
 import type { AppId } from "../types";
 import { AppIcon } from "./Icons";
 
+const ALIASES: Record<AppId, string> = {
+  explorer: "arquivos pastas este computador gerenciador",
+  wine: "exe executavel winlator box64 mobox jogos runtime wine",
+  notepad: "texto txt escrever bloco notas",
+  calculator: "calc contas matematica",
+  cmd: "terminal console prompt comando",
+  settings: "config configuracoes painel personalizar",
+  about: "sobre versao informacoes licenca"
+};
+
+function normalize(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
 export function StartMenu({
   light,
+  autoFocusSearch = false,
   onOpenApp,
   onClose,
   onPower
 }: {
   light: boolean;
+  autoFocusSearch?: boolean;
   onOpenApp: (id: AppId) => void;
   onClose: () => void;
   onPower: (action: "restart" | "shutdown" | "lock") => void;
@@ -27,14 +46,23 @@ export function StartMenu({
   const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
   const [powerOpen, setPowerOpen] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!autoFocusSearch) return;
+    const t = window.setTimeout(() => inputRef.current?.focus(), 80);
+    return () => window.clearTimeout(t);
+  }, [autoFocusSearch]);
+
+  const nq = normalize(query.trim());
 
   const apps = APP_ORDER.map((id) => APP_REGISTRY[id])
     .filter((a) =>
-      query
-        ? `${a.name} ${a.description}`.toLowerCase().includes(query.toLowerCase())
+      nq
+        ? normalize(`${a.name} ${a.description} ${ALIASES[a.id]}`).includes(nq)
         : true
     )
-    .sort((a, b) => (showAll ? a.name.localeCompare(b.name, "pt-BR") : 0));
+    .sort((a, b) => (showAll || nq ? a.name.localeCompare(b.name, "pt-BR") : 0));
 
   return (
     <div className="start-overlay" onPointerDown={onClose}>
@@ -69,15 +97,18 @@ export function StartMenu({
           </button>
           <button
             className="rail-btn"
-            title="Imagens"
+            title="Explorador de Arquivos"
             onClick={() => onOpenApp("explorer")}
           >
-            <Image size={20} />
+            <Folder size={20} />
           </button>
           <button
             className="rail-btn"
             title="Configurações"
-            onClick={() => onOpenApp("settings")}
+            onClick={() => {
+              onOpenApp("settings");
+              onClose();
+            }}
           >
             <Settings size={20} />
           </button>
@@ -92,24 +123,51 @@ export function StartMenu({
         </div>
 
         <div className="start-main">
-          <div className="start-search">
+          <div
+            className="start-search"
+            onClick={() => inputRef.current?.focus()}
+          >
             <Search size={15} opacity={0.7} />
             <input
+              ref={inputRef}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Pesquisar aplicativos..."
-              autoFocus={false}
+              autoFocus={autoFocusSearch}
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="search"
             />
+            {query && (
+              <button
+                type="button"
+                aria-label="Limpar pesquisa"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setQuery("");
+                  inputRef.current?.focus();
+                }}
+              >
+                <X size={15} opacity={0.7} />
+              </button>
+            )}
           </div>
 
           <div className="start-section-title">
-            {query ? "Resultados" : showAll ? "Todos os aplicativos" : "Aplicativos fixados"}
+            {query
+              ? `Resultados para "${query.trim()}"`
+              : showAll
+                ? "Todos os aplicativos (A-Z)"
+                : "Aplicativos fixados"}
           </div>
 
           <div className="start-list">
             {apps.length === 0 && (
-              <div style={{ padding: 16, opacity: 0.7, fontSize: 12 }}>
-                Nenhum aplicativo encontrado.
+              <div style={{ padding: 16, opacity: 0.75, fontSize: 12, lineHeight: 1.5 }}>
+                Nenhum aplicativo encontrado para "{query.trim()}".
+                <br />
+                Tente "calculadora", "notas", "arquivos", "config" ou "cmd".
               </div>
             )}
             {apps.map((app) => (
@@ -133,9 +191,11 @@ export function StartMenu({
           <div className="start-footer">
             <button
               style={{ display: "flex", alignItems: "center", gap: 8 }}
-              onClick={() => setShowAll((v) => !v)}
+              onClick={() => {
+                setShowAll((v) => !v);
+                setQuery("");
+              }}
             >
-              <Folder size={16} />
               <span>{showAll ? "Fixados" : "Todos os aplicativos"}</span>
             </button>
             <div className="start-power">
