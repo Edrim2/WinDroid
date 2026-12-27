@@ -15,6 +15,7 @@ import { AppIcon, WindowsLogo } from "./components/Icons";
 import { StartMenu } from "./components/StartMenu";
 import { Taskbar } from "./components/Taskbar";
 import { WindowFrame } from "./components/WindowFrame";
+import { App as CapacitorApp } from "@capacitor/app";
 import { StatusBar } from "@capacitor/status-bar";
 import { Capacitor } from "@capacitor/core";
 import { launchExe } from "./runtime/WineBridge";
@@ -73,6 +74,27 @@ export default function App() {
   const closeWindow = useCallback((id: string) => {
     setWindows((prev) => prev.filter((w) => w.id !== id));
   }, []);
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    let handle: { remove: () => Promise<void> } | null = null;
+    void CapacitorApp.addListener("backButton", () => {
+      if (startOpen) setStartOpen(false);
+      else if (clockOpen) setClockOpen(false);
+      else if (taskViewOpen) setTaskViewOpen(false);
+      else if (contextMenu) setContextMenu(null);
+      else {
+        const top = [...windows].sort((a, b) => b.z - a.z)[0];
+        if (top) closeWindow(top.id);
+        else void CapacitorApp.exitApp();
+      }
+    }).then((h) => {
+      handle = h;
+    });
+    return () => {
+      void handle?.remove();
+    };
+  }, [startOpen, clockOpen, taskViewOpen, contextMenu, windows, closeWindow]);
 
   const openApp = useCallback(
     (appId: AppId, payload?: Record<string, unknown>) => {
