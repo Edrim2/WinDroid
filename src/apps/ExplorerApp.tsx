@@ -16,17 +16,22 @@ const QUICK = [
   { label: "Documentos", path: "/Documentos" },
   { label: "Downloads", path: "/Downloads" },
   { label: "Jogos", path: "/Jogos" },
+  { label: "Pictures (Fotos)", path: "/Pictures" },
   { label: "Este Computador", path: "/" }
 ];
 
 export function ExplorerApp({
   initialPath = "/",
   onOpenText,
-  onLaunchExe
+  onLaunchExe,
+  onOpenGallery,
+  onOpenMedia
 }: {
   initialPath?: string;
   onOpenText: (path: string) => void;
   onLaunchExe: (path: string) => void;
+  onOpenGallery?: () => void;
+  onOpenMedia?: () => void;
 }) {
   const [path, setPath] = useState(() => normalizePath(initialPath));
   const [entries, setEntries] = useState<FileEntry[]>([]);
@@ -55,6 +60,10 @@ export function ExplorerApp({
       ["txt", "ini", "log", "md", "json", "bat", "cmd"].includes(entry.ext ?? "")
     ) {
       onOpenText(entry.path);
+    } else if (["jpg", "jpeg", "png", "gif", "webp", "bmp"].includes(entry.ext ?? "")) {
+      onOpenGallery?.() ?? setMessage("Abra a Galeria para ver esta imagem.");
+    } else if (["mp3", "ogg", "wav", "m4a", "flac", "aac"].includes(entry.ext ?? "")) {
+      onOpenMedia?.() ?? setMessage("Abra o Reprodutor de Mídia para ouvir este áudio.");
     } else {
       setMessage(`Sem aplicativo associado para .${entry.ext ?? "?"}`);
     }

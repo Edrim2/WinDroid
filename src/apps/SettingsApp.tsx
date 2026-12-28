@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { ImagePlus, Trash2 } from "lucide-react";
 import { ACCENT_COLORS } from "../config/apps";
+import { compressImageFile, pickFiles } from "../runtime/image";
 import { getRuntimeInfo, WineBridge } from "../runtime/WineBridge";
 import type { RuntimeInfo, WallpaperId, WinDroidSettings } from "../types";
 
@@ -24,6 +26,22 @@ export function SettingsApp({
   const [section, setSection] = useState<Section>("personalizar");
   const [runtime, setRuntime] = useState<RuntimeInfo | null>(null);
   const [notice, setNotice] = useState("");
+  const [picking, setPicking] = useState(false);
+
+  const chooseWallpaper = async () => {
+    setPicking(true);
+    try {
+      const files = await pickFiles("image/*");
+      if (!files[0]) return;
+      const dataUrl = await compressImageFile(files[0], 1600, 0.82);
+      update({ wallpaper: "custom", wallpaperCustom: dataUrl });
+      setNotice("Papel de parede da galeria aplicado!");
+    } catch {
+      setNotice("Não foi possível carregar essa imagem.");
+    } finally {
+      setPicking(false);
+    }
+  };
 
   useEffect(() => {
     void getRuntimeInfo().then(setRuntime);
@@ -73,6 +91,39 @@ export function SettingsApp({
                     }}
                   />
                 ))}
+              </div>
+              <div className="settings-row" style={{ marginTop: 10, flexWrap: "wrap" }}>
+                {settings.wallpaperCustom && (
+                  <button
+                    title="Papel de parede da galeria"
+                    onClick={() => update({ wallpaper: "custom" })}
+                    style={{
+                      width: 56,
+                      height: 38,
+                      backgroundImage: `url("${settings.wallpaperCustom}")`,
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
+                      border: settings.wallpaper === "custom" ? "3px solid var(--accent)" : "1px solid #bbb",
+                      borderRadius: 2
+                    }}
+                  />
+                )}
+                <button className="win-btn accent" disabled={picking} onClick={() => void chooseWallpaper()}>
+                  <ImagePlus size={15} /> {picking ? "Carregando..." : "Escolher da galeria"}
+                </button>
+                {settings.wallpaperCustom && (
+                  <button
+                    className="win-btn"
+                    title="Remover foto"
+                    onClick={() => update({ wallpaper: "ltsc", wallpaperCustom: null })}
+                  >
+                    <Trash2 size={15} /> Remover
+                  </button>
+                )}
+              </div>
+              <div style={{ fontSize: 11, color: "#666", marginTop: 6 }}>
+                Escolha qualquer foto salva na galeria do celular, ou abra o app Galeria e toque em
+                “Usar como papel de parede”.
               </div>
             </div>
 
@@ -224,7 +275,7 @@ export function SettingsApp({
                 <div><strong>Editor:</strong> Windows 10 Enterprise LTSC (shell)</div>
                 <div><strong>Build:</strong> 10.0.19044.1288</div>
                 <div><strong>Plataforma:</strong> {runtime?.platform ?? "..."}</div>
-                <div><strong>Versão do WinDroid:</strong> 0.1.0</div>
+                <div><strong>Versão do WinDroid:</strong> 0.3.0</div>
                 <div><strong>Agente de usuário:</strong> {navigator.userAgent}</div>
               </div>
             </div>

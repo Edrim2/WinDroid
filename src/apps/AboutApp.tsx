@@ -8,7 +8,7 @@ export function AboutApp() {
         <div>
           <div style={{ fontSize: 16, fontWeight: 600 }}>WinDroid</div>
           <div style={{ fontSize: 12, color: "#666" }}>
-            Interface Windows 10 Enterprise LTSC para Android · v0.1.0
+            Interface Windows 10 Enterprise LTSC para Android · v0.3.0
           </div>
         </div>
       </div>
@@ -17,7 +17,8 @@ export function AboutApp() {
         <strong>Sobre este projeto</strong><br />
         O WinDroid reproduz a experiência visual e o fluxo de trabalho do Windows 10
         Enterprise LTSC em um dispositivo Android, com gerenciador de janelas, menu
-        Iniciar,Explorador, Bloco de Notas, Calculadora e Prompt de Comando.
+        Iniciar, Explorador, Navegador (WebView), Galeria, Paint, Campo Minado,
+        Reprodutor de Mídia, Bloco de Notas, Calculadora e Prompt de Comando.
         <br /><br />
         Programas Win32 (.exe) são executados por meio de um runtime Wine + Box64
         instalado separadamente (Winlator / Mobox) através da ponte nativa WineBridge.

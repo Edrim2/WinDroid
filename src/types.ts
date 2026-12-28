@@ -1,7 +1,12 @@
 export type AppId =
   | "explorer"
+  | "browser"
+  | "gallery"
   | "notepad"
+  | "paint"
   | "calculator"
+  | "minesweeper"
+  | "media"
   | "cmd"
   | "settings"
   | "wine"
@@ -21,10 +26,11 @@ export interface WindowState {
   payload?: Record<string, unknown>;
 }
 
-export type WallpaperId = "ltsc" | "bloom" | "dark" | "light";
+export type WallpaperId = "ltsc" | "bloom" | "dark" | "light" | "custom";
 
 export interface WinDroidSettings {
   wallpaper: WallpaperId;
+  wallpaperCustom: string | null;
   accent: string;
   darkTaskbar: boolean;
   showWatermark: boolean;

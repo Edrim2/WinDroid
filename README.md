@@ -1,22 +1,27 @@
 # WinDroid
 
-Interface **Windows 10 Enterprise LTSC** para Android, com gerenciador de janelas, menu Iniciar, barra de tarefas, Explorador, Bloco de Notas, Calculadora e Prompt de Comando — e uma ponte nativa (`WineBridge`) para executar aplicativos Win32 (`.exe`) através de um runtime **Wine + Box64** local (Winlator / Mobox).
+Interface **Windows 10 Enterprise LTSC** para Android, com gerenciador de janelas, menu Iniciar, barra de tarefas, **Navegador (WebView nativo)**, **Galeria com papel de parede da sua galeria**, **Paint**, **Campo Minado**, **Reprodutor de Mídia**, Explorador, Bloco de Notas, Calculadora e Prompt de Comando — e uma ponte nativa (`WineBridge`) para executar aplicativos Win32 (`.exe`) através de um runtime **Wine + Box64** local (Winlator / Mobox).
 
 > **Importante:** o WinDroid é um *shell* inspirado no Windows 10. Ele **não inclui, não baixa nem redistribui** o Microsoft Windows, e não é afiliado à Microsoft. Para rodar o Windows 10 Enterprise LTSC original é necessária licença válida da Microsoft. A execução de `.exe` depende de um runtime Wine/Box64 instalado no aparelho.
 
 ## Recursos
 
-- Área de trabalho com papéis de parede estilo LTSC, atalhos, menu de contexto (toque longo ou botão direito) e marca d'água de build.
+- Área de trabalho com papéis de parede estilo LTSC **ou qualquer foto da galeria do celular**, atalhos, menu de contexto (toque longo ou botão direito) e marca d'água de build.
 - Gerenciador de janelas com **arrastar pelo título**, **redimensionar** (borda direita, inferior e canto), **duplo toque** no título para maximizar/restaurar, **arrastar janela maximizada** para restaurá-la, minimizar, fechar, foco e integração com a barra de tarefas.
 - Menu Iniciar estilo LTSC (lista de aplicativos, pesquisa sem acento com sinônimos, trilha lateral, bloquear/reiniciar/desligar).
 - Barra de tarefas com Iniciar, Pesquisar, Modo de Tarefas, aplicativos fixados/abertos, bandeja e painel de relógio/ações rápidas.
 - Tela de inicialização, bloqueio e desligamento.
 - Aplicativos internos:
+  - **Navegador** (WebView Android nativo dentro da janela: voltar/avanzar/recarregar, barra de endereço, favoritos; plugin `BrowserPlugin`)
+  - **Galeria de Fotos** (importa fotos da galeria para `/sdcard/windroid/Pictures`, visualiza e define qualquer uma como papel de parede)
+  - **Paint** (desenho ao toque, cores, borracha, desfazer, salvar e usar como papel de parede)
+  - **Campo Minado** (fácil/médio/difícil, bandeiras por toque longo)
+  - **Reprodutor de Mídia** (playlist de MP3/OGG/WAV/M4A do celular)
   - **Explorador de Arquivos** (`C:\...` mapeado para `/sdcard/windroid` no Android; sistema de arquivos de demonstração no navegador)
   - **Bloco de Notas** (abrir/salvar `.txt`)
   - **Calculadora**
   - **Prompt de Comando** (`help`, `dir`, `cd`, `type`, `echo`, `start`, `wine`, `systeminfo`, `ver`, `whoami`, `ipconfig`, `date`, `time`, `cls`, `exit`)
-  - **Configurações** (personalização, cor de destaque, tema, parâmetros da ponte Wine)
+  - **Configurações** (personalização, papel de parede da galeria, cor de destaque, tema, parâmetros da ponte Wine)
   - **WinDroid Runtime (Wine)** (detecta runtimes, lista `.exe` e lança via ponte nativa)
   - **Sobre**
 
@@ -27,6 +32,7 @@ React 18 + Vite + TypeScript (UI do shell)
         │
         ├── @capacitor/filesystem  → arquivos em /sdcard/windroid
         ├── @capacitor/status-bar  → imersão na barra do sistema
+        ├── BrowserPlugin (plugin Capacitor) → WebView nativo posicionado na janela
         └── WineBridge (plugin Capacitor customizado)
                  │
                  ├── detecta Winlator / Mobox / com.windroid.runtime

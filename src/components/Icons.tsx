@@ -19,6 +19,52 @@ export function AppIcon({ appId, size = 28 }: { appId: AppId; size?: number }) {
           <rect x="16" y="26" width="16" height="8" fill="#7dc4f0" />
         </svg>
       );
+    case "browser":
+      return (
+        <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="19" fill="#0a84ff" />
+          <path d="M24 7c6 5 9 11 9 17 0 4-2 8-5 11h-8c-3-3-5-7-5-11 0-6 3-12 9-17Z" fill="#7cc4ff" opacity="0.85" />
+          <path d="M8 20h32M8 28h32" stroke="#fff" strokeWidth="2" opacity="0.7" />
+          <path d="M14 36c4-10 11-16 26-19" stroke="#ffd23f" strokeWidth="4" fill="none" strokeLinecap="round" />
+        </svg>
+      );
+    case "gallery":
+      return (
+        <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="5" y="9" width="38" height="30" rx="3" fill="#fff" stroke="#5b8fb9" strokeWidth="2" />
+          <rect x="9" y="13" width="30" height="22" fill="#8fd3f4" />
+          <circle cx="17" cy="20" r="3.5" fill="#ffd23f" />
+          <path d="M9 35l9-9 7 6 6-5 8 8H9Z" fill="#2e8b57" />
+        </svg>
+      );
+    case "paint":
+      return (
+        <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="5" y="7" width="38" height="30" rx="2" fill="#fff" stroke="#888" strokeWidth="2" />
+          <path d="M11 31c4-9 9-13 14-9s6-5 11-4" stroke="#e81123" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <circle cx="16" cy="16" r="3" fill="#ffb900" />
+          <circle cx="25" cy="14" r="3" fill="#0078d4" />
+          <circle cx="34" cy="17" r="3" fill="#107c10" />
+          <path d="M27 42c0-4 3-6 7-6 3 0 5 2 5 4s-2 3-5 3c-2 0-3 1-3 2 0 1-1 1-2 1s-2-1-2-4Z" fill="#7a4b2a" />
+        </svg>
+      );
+    case "minesweeper":
+      return (
+        <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="5" y="5" width="38" height="38" rx="3" fill="#c0c0c0" stroke="#808080" strokeWidth="2" />
+          <circle cx="24" cy="26" r="9" fill="#111" />
+          <path d="M24 11v30M9 26h30" stroke="#111" strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="20" cy="22" r="2.2" fill="#fff" />
+        </svg>
+      );
+    case "media":
+      return (
+        <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="19" fill="#5c2d91" />
+          <circle cx="24" cy="24" r="14" fill="none" stroke="#c9a6ff" strokeWidth="2" />
+          <path d="M20 15v18l15-9-15-9Z" fill="#fff" />
+        </svg>
+      );
     case "wine":
       return (
         <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">

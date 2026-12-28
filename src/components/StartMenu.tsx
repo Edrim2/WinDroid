@@ -15,11 +15,16 @@ import { AppIcon } from "./Icons";
 
 const ALIASES: Record<AppId, string> = {
   explorer: "arquivos pastas este computador gerenciador",
+  browser: "internet web chrome edge firefox navegar site google youtube",
+  gallery: "fotos imagens galeria papel de parede wallpaper camera",
+  paint: "desenho desenhar pintura canvas salvar imagem",
+  minesweeper: "jogo minas campo minado diversao",
+  media: "musica mp3 audio player reprodutor som",
   wine: "exe executavel winlator box64 mobox jogos runtime wine",
   notepad: "texto txt escrever bloco notas",
   calculator: "calc contas matematica",
   cmd: "terminal console prompt comando",
-  settings: "config configuracoes painel personalizar",
+  settings: "config configuracoes painel personalizar papel parede",
   about: "sobre versao informacoes licenca"
 };
 

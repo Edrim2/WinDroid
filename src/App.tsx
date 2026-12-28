@@ -3,10 +3,15 @@ import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, 
 import { CirclePower, Lock, RotateCcw, Wifi, Volume2 } from "lucide-react";
 import { APP_REGISTRY } from "./config/apps";
 import { AboutApp } from "./apps/AboutApp";
+import { BrowserApp } from "./apps/BrowserApp";
 import { CalculatorApp } from "./apps/CalculatorApp";
 import { CmdApp } from "./apps/CmdApp";
 import { ExplorerApp } from "./apps/ExplorerApp";
+import { GalleryApp } from "./apps/GalleryApp";
+import { MediaApp } from "./apps/MediaApp";
+import { MinesweeperApp } from "./apps/MinesweeperApp";
 import { NotepadApp } from "./apps/NotepadApp";
+import { PaintApp } from "./apps/PaintApp";
 import { SettingsApp } from "./apps/SettingsApp";
 import { WineLauncherApp } from "./apps/WineLauncherApp";
 import { BootScreen } from "./components/BootScreen";
@@ -18,6 +23,7 @@ import { WindowFrame } from "./components/WindowFrame";
 import { App as CapacitorApp } from "@capacitor/app";
 import { StatusBar, Style } from "@capacitor/status-bar";
 import { Capacitor } from "@capacitor/core";
+import { setBrowserSuspended } from "./runtime/BrowserBridge";
 import { launchExe } from "./runtime/WineBridge";
 import { useSettings } from "./runtime/useSettings";
 import type { AppId, WindowState } from "./types";
@@ -26,12 +32,16 @@ type PowerState = "on" | "off" | "locked";
 
 const DESKTOP_SHORTCUTS: { appId: AppId; label: string }[] = [
   { appId: "explorer", label: "Este Computador" },
+  { appId: "browser", label: "Navegador" },
+  { appId: "gallery", label: "Galeria" },
   { appId: "wine", label: "Wine / Box64" },
   { appId: "notepad", label: "Bloco de Notas" },
+  { appId: "paint", label: "Paint" },
+  { appId: "media", label: "Música / Mídia" },
+  { appId: "minesweeper", label: "Campo Minado" },
   { appId: "calculator", label: "Calculadora" },
   { appId: "cmd", label: "Prompt de Comando" },
-  { appId: "settings", label: "Configurações" },
-  { appId: "about", label: "Sobre o WinDroid" }
+  { appId: "settings", label: "Configurações" }
 ];
 
 export default function App() {
@@ -53,6 +63,10 @@ export default function App() {
   useEffect(() => {
     document.documentElement.style.setProperty("--accent", settings.accent);
   }, [settings.accent]);
+
+  useEffect(() => {
+    setBrowserSuspended(startOpen || taskViewOpen || clockOpen || Boolean(contextMenu));
+  }, [startOpen, taskViewOpen, clockOpen, contextMenu]);
 
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
@@ -188,6 +202,11 @@ export default function App() {
     [openApp]
   );
 
+  const setCustomWallpaper = useCallback(
+    (dataUrl: string) => update({ wallpaper: "custom", wallpaperCustom: dataUrl }),
+    [update]
+  );
+
   const handlePower = (action: "restart" | "shutdown" | "lock") => {
     setStartOpen(false);
     setClockOpen(false);
@@ -214,8 +233,10 @@ export default function App() {
         { label: "Atualizar", onClick: () => notify("Área de trabalho atualizada") },
         { label: "Novo documento de texto", onClick: () => openApp("notepad") },
         { label: "Abrir Explorador", onClick: () => openApp("explorer") },
-        { label: "Abrir Prompt de Comando", onClick: () => openApp("cmd"), separatorBefore: true },
-        { label: "Personalizar", onClick: () => openApp("settings") },
+        { label: "Abrir Navegador", onClick: () => openApp("browser") },
+        { label: "Abrir Galeria", onClick: () => openApp("gallery") },
+        { label: "Personalizar / Papel de parede", onClick: () => openApp("settings"), separatorBefore: true },
+        { label: "Abrir Prompt de Comando", onClick: () => openApp("cmd") },
         { label: "Sobre o WinDroid", onClick: () => openApp("about"), separatorBefore: true }
       ]
     });
@@ -232,8 +253,10 @@ export default function App() {
           { label: "Atualizar", onClick: () => notify("Área de trabalho atualizada") },
           { label: "Novo documento de texto", onClick: () => openApp("notepad") },
           { label: "Abrir Explorador", onClick: () => openApp("explorer") },
-          { label: "Abrir Prompt de Comando", onClick: () => openApp("cmd"), separatorBefore: true },
-          { label: "Personalizar", onClick: () => openApp("settings") }
+          { label: "Abrir Navegador", onClick: () => openApp("browser") },
+          { label: "Abrir Galeria", onClick: () => openApp("gallery") },
+          { label: "Personalizar / Papel de parede", onClick: () => openApp("settings"), separatorBefore: true },
+          { label: "Abrir Prompt de Comando", onClick: () => openApp("cmd") }
         ]
       });
     }, 550);
@@ -250,8 +273,24 @@ export default function App() {
             initialPath={typeof win.payload?.path === "string" ? win.payload.path : "/"}
             onOpenText={openText}
             onLaunchExe={(path) => void handleLaunchExe(path)}
+            onOpenGallery={() => openApp("gallery")}
+            onOpenMedia={() => openApp("media")}
           />
         );
+      case "browser":
+        return (
+          <BrowserApp
+            initialUrl={typeof win.payload?.url === "string" ? win.payload.url : undefined}
+          />
+        );
+      case "gallery":
+        return <GalleryApp onSetWallpaper={(url) => setCustomWallpaper(url)} onMessage={notify} />;
+      case "paint":
+        return <PaintApp onSetWallpaper={(url) => setCustomWallpaper(url)} onMessage={notify} />;
+      case "media":
+        return <MediaApp onMessage={notify} />;
+      case "minesweeper":
+        return <MinesweeperApp />;
       case "notepad":
         return (
           <NotepadApp
@@ -311,7 +350,22 @@ export default function App() {
   }
 
   return (
-    <div className="win-desktop" data-wallpaper={settings.wallpaper} onContextMenu={onDesktopContext} onPointerDown={onDesktopPointerDown}>
+    <div
+      className="win-desktop"
+      data-wallpaper={settings.wallpaper}
+      style={
+        settings.wallpaper === "custom" && settings.wallpaperCustom
+          ? {
+              backgroundImage: `url("${settings.wallpaperCustom}")`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              backgroundRepeat: "no-repeat"
+            }
+          : undefined
+      }
+      onContextMenu={onDesktopContext}
+      onPointerDown={onDesktopPointerDown}
+    >
       {booting && <BootScreen onDone={() => setBooting(false)} />}
 
       <div className="desktop-icons">
@@ -333,7 +387,7 @@ export default function App() {
       {settings.showWatermark && (
         <div className="watermark">
           Windows 10 Enterprise LTSC<br />
-          Build 19044.1288 · WinDroid 0.1.0
+          Build 19044.1288 · WinDroid 0.3.0
         </div>
       )}
 

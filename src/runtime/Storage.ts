@@ -232,6 +232,54 @@ export const WinStorage = {
     });
   },
 
+  async writeBase64(path: string, base64: string): Promise<void> {
+    const clean = normalizePath(path);
+    if (!isNativePlatform()) {
+      const parent = demoLookup(dirname(clean));
+      if (!parent || parent.type !== "folder") throw new Error("Pasta não encontrada");
+      parent.children![basename(clean)] = {
+        type: "file",
+        content: `data:image/png;base64,${base64}`,
+        size: base64.length
+      };
+      return;
+    }
+    await this.ensureRoot();
+    await Filesystem.writeFile({
+      path: nativePath(clean),
+      data: base64,
+      directory: Directory.ExternalStorage
+    });
+  },
+
+  async readBase64(path: string): Promise<string | null> {
+    const clean = normalizePath(path);
+    if (!isNativePlatform()) {
+      const node = demoLookup(clean);
+      const c = node?.type === "file" ? node.content : undefined;
+      if (!c) return null;
+      return c.includes(",") ? c.slice(c.indexOf(",") + 1) : c;
+    }
+    const result = await Filesystem.readFile({
+      path: nativePath(clean),
+      directory: Directory.ExternalStorage
+    });
+    return typeof result.data === "string" ? result.data : null;
+  },
+
+  async delete(path: string): Promise<void> {
+    const clean = normalizePath(path);
+    if (!isNativePlatform()) {
+      const parent = demoLookup(dirname(clean));
+      if (parent?.children) delete parent.children[basename(clean)];
+      return;
+    }
+    await Filesystem.deleteFile({
+      path: nativePath(clean),
+      directory: Directory.ExternalStorage
+    });
+  },
+
   async mkdir(path: string): Promise<void> {
     const clean = normalizePath(path);
     if (!isNativePlatform()) {

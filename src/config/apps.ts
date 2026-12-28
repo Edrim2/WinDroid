@@ -11,6 +11,26 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     defaultHeight: 440,
     singleInstance: false
   },
+  browser: {
+    id: "browser",
+    name: "Navegador",
+    shortName: "Navegador",
+    description: "Navegue na internet (WebView nativo)",
+    category: "acessorio",
+    defaultWidth: 660,
+    defaultHeight: 500,
+    singleInstance: false
+  },
+  gallery: {
+    id: "gallery",
+    name: "Galeria de Fotos",
+    shortName: "Galeria",
+    description: "Veja fotos da galeria e use como papel de parede",
+    category: "acessorio",
+    defaultWidth: 600,
+    defaultHeight: 460,
+    singleInstance: true
+  },
   notepad: {
     id: "notepad",
     name: "Bloco de Notas",
@@ -21,6 +41,16 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     defaultHeight: 400,
     singleInstance: false
   },
+  paint: {
+    id: "paint",
+    name: "Paint",
+    shortName: "Paint",
+    description: "Desenhe e salve imagens em Documentos",
+    category: "acessorio",
+    defaultWidth: 620,
+    defaultHeight: 470,
+    singleInstance: false
+  },
   calculator: {
     id: "calculator",
     name: "Calculadora",
@@ -29,6 +59,26 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     category: "acessorio",
     defaultWidth: 330,
     defaultHeight: 450,
+    singleInstance: true
+  },
+  minesweeper: {
+    id: "minesweeper",
+    name: "Campo Minado",
+    shortName: "Campo Minado",
+    description: "O clássico jogo de deduzir as minas",
+    category: "acessorio",
+    defaultWidth: 380,
+    defaultHeight: 440,
+    singleInstance: true
+  },
+  media: {
+    id: "media",
+    name: "Reprodutor de Mídia",
+    shortName: "Mídia",
+    description: "Reproduza músicas e áudios do celular",
+    category: "acessorio",
+    defaultWidth: 440,
+    defaultHeight: 380,
     singleInstance: true
   },
   cmd: {
@@ -45,7 +95,7 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     id: "settings",
     name: "Configurações",
     shortName: "Configurações",
-    description: "Personalização e runtime Wine/Box64",
+    description: "Personalização, papel de parede e runtime Wine/Box64",
     category: "sistema",
     defaultWidth: 620,
     defaultHeight: 450,
@@ -75,9 +125,14 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
 
 export const APP_ORDER: AppId[] = [
   "explorer",
+  "browser",
+  "gallery",
   "wine",
   "notepad",
+  "paint",
   "calculator",
+  "minesweeper",
+  "media",
   "cmd",
   "settings",
   "about"
@@ -85,14 +140,15 @@ export const APP_ORDER: AppId[] = [
 
 export const PINNED_TASKBAR: AppId[] = [
   "explorer",
-  "wine",
+  "browser",
+  "media",
   "notepad",
-  "cmd",
   "settings"
 ];
 
 export const DEFAULT_SETTINGS: WinDroidSettings = {
   wallpaper: "ltsc",
+  wallpaperCustom: null,
   accent: "#0078d4",
   darkTaskbar: true,
   showWatermark: true,
