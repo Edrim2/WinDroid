@@ -104,8 +104,7 @@ public class SystemBridgePlugin extends Plugin {
                         try {
                             ApplicationInfo ai = pm.getApplicationInfo(proc.processName, 0);
                             if ((ai.flags & ApplicationInfo.FLAG_SYSTEM) != 0) continue;
-                            int[] mems = am.getProcessMemoryInfo(new int[] { proc.pid })[0].getTotalPss();
-                            long kb = mems.length > 0 ? mems[0] : 0;
+                            long kb = am.getProcessMemoryInfo(new int[] { proc.pid })[0].getTotalPss();
                             JSObject app = new JSObject();
                             app.put("name", pm.getApplicationLabel(ai).toString());
                             app.put("package", proc.processName);
@@ -129,7 +128,7 @@ public class SystemBridgePlugin extends Plugin {
             case "bluetooth": action = Settings.ACTION_BLUETOOTH_SETTINGS; break;
             case "display": action = Settings.ACTION_DISPLAY_SETTINGS; break;
             case "sound": action = Settings.ACTION_SOUND_SETTINGS; break;
-            case "battery": action = Settings.ACTION_POWER_USAGE_SUMMARY; break;
+            case "battery": action = "android.settings.POWER_USAGE_SUMMARY"; break;
             case "airplane": action = Settings.ACTION_AIRPLANE_MODE_SETTINGS; break;
             case "apps": action = Settings.ACTION_APPLICATION_SETTINGS; break;
             case "storage": action = "android.settings.INTERNAL_STORAGE_SETTINGS"; break;
