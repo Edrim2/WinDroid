@@ -1,6 +1,6 @@
 {
   "name": "windroid",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "WinDroid — interface Windows 10 Enterprise LTSC para Android com ponte para runtime Wine/Box64 local",
   "license": "GPL-3.0-only",

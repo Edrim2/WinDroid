@@ -4,7 +4,7 @@ import { WinStorage } from "../runtime/Storage";
 
 const COLORS = ["#000000", "#ffffff", "#e81123", "#ffb900", "#107c10", "#0078d4", "#744da9", "#e3008c", "#795548"];
 
-export function PaintApp({ onSetWallpaper, onMessage }: { onSetWallpaper: (dataUrl: string, name: string) => void; onMessage: (t: string) => void }) {
+export function PaintApp({ onSetWallpaper, onMessage }: { onSetWallpaper: (path: string, name: string) => void; onMessage: (t: string) => void }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
   const last = useRef<{ x: number; y: number } | null>(null);
@@ -100,14 +100,14 @@ export function PaintApp({ onSetWallpaper, onMessage }: { onSetWallpaper: (dataU
     if (!c) return;
     try {
       await WinStorage.mkdir("/Pictures");
-      const name = `Paint-${Date.now()}.jpg`;
-      const dataUrl = c.toDataURL("image/jpeg", 0.86);
+      const name = `Paint-${Date.now()}.png`;
+      const dataUrl = c.toDataURL("image/png");
       await WinStorage.writeBase64(`/Pictures/${name}`, dataUrl.slice(dataUrl.indexOf(",") + 1));
       if (useAsWallpaper) {
-        onSetWallpaper(dataUrl, name);
-        onMessage("Desenho salvo e definido como papel de parede!");
+        onSetWallpaper(`/Pictures/${name}`, name);
+        onMessage("Desenho salvo em PNG e definido como papel de parede!");
       } else {
-        onMessage(`Salvo em Documentos/Pictures/${name}`);
+        onMessage(`Salvo em Pictures/${name}`);
       }
     } catch {
       onMessage("Não foi possível salvar o desenho.");

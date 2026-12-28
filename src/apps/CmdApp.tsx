@@ -17,10 +17,12 @@ interface Line {
 
 export function CmdApp({
   onOpenApp,
-  onClose
+  onClose,
+  onSetWallpaper
 }: {
   onOpenApp: (id: AppId) => void;
   onClose: () => void;
+  onSetWallpaper?: (path: string, name: string) => void;
 }) {
   const [cwd, setCwd] = useState("/");
   const [input, setInput] = useState("");
@@ -32,6 +34,8 @@ export function CmdApp({
     { kind: "output", text: "" }
   ]);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const history = useRef<string[]>([]);
+  const hIdx = useRef(-1);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ block: "end" });
@@ -42,6 +46,10 @@ export function CmdApp({
   const run = async (raw: string) => {
     const prompt = `${toWindowsPath(cwd)}>`;
     const trimmed = raw.trim();
+    if (trimmed) {
+      history.current.push(trimmed);
+      hIdx.current = history.current.length;
+    }
     append({ kind: "input", text: `${prompt} ${raw}` });
     if (!trimmed) return;
 
@@ -53,13 +61,17 @@ export function CmdApp({
       case "help":
         append(
           { kind: "output", text: "Comandos disponíveis:" },
-          { kind: "output", text: "  help              lista comandos" },
-          { kind: "output", text: "  dir [caminho]     lista arquivos" },
-          { kind: "output", text: "  cd <caminho>      muda de pasta (.. para subir)" },
-          { kind: "output", text: "  type <arquivo>    exibe conteúdo de texto" },
-          { kind: "output", text: "  echo <texto>      imprime texto" },
-          { kind: "output", text: "  start <app>       abre app (explorer, notepad, wine, settings...)" },
-          { kind: "output", text: "  wine <arquivo.exe> lança .exe via runtime Wine/Box64" },
+          { kind: "output", text: "  help                lista comandos" },
+          { kind: "output", text: "  dir [caminho]       lista arquivos (dir /sdcard/DCIM para fotos do celular)" },
+          { kind: "output", text: "  cd <caminho>        muda de pasta (.. para subir)" },
+          { kind: "output", text: "  mkdir <pasta>       cria pasta" },
+          { kind: "output", text: "  del <arquivo>       exclui arquivo" },
+          { kind: "output", text: "  tree [caminho]      mostra árvore de pastas" },
+          { kind: "output", text: "  type <arquivo>      exibe conteúdo de texto" },
+          { kind: "output", text: "  wallpaper <imagem>  define foto como papel de parede" },
+          { kind: "output", text: "  echo <texto>        imprime texto" },
+          { kind: "output", text: "  start <app>         abre app (explorer, browser, notepad, taskmgr...)" },
+          { kind: "output", text: "  wine <arquivo.exe>  lança .exe via runtime Wine/Box64" },
           { kind: "output", text: "  ver / whoami / systeminfo / ipconfig / date / time / cls / exit" }
         );
         break;
@@ -87,7 +99,7 @@ export function CmdApp({
           { kind: "output", text: "Nome do sistema:          Windows 10 Enterprise LTSC (interface)" },
           { kind: "output", text: "Versão do sistema:        10.0.19044.1288" },
           { kind: "output", text: "Arquitetura:              ARM64 (Android)" },
-          { kind: "output", text: "Shell:                    WinDroid 0.1.0" },
+          { kind: "output", text: "Shell:                    WinDroid 0.4.0" },
           { kind: "output", text: "Runtime Win32:            Wine + Box64 (externo / opcional)" }
         );
         break;
@@ -172,6 +184,53 @@ export function CmdApp({
         onOpenApp("wine");
         append({ kind: "output", text: "Abrindo WinDroid Runtime (Wine)..." });
         break;
+      case "mkdir": {
+        if (!arg) { append({ kind: "error", text: "Uso: mkdir <pasta>" }); break; }
+        try {
+          await WinStorage.mkdir(normalizePath(arg.startsWith("/") ? arg : joinPath(cwd, arg)));
+          append({ kind: "output", text: `Pasta criada: ${arg}` });
+        } catch (err) { append({ kind: "error", text: String(err) }); }
+        break;
+      }
+      case "del": {
+        if (!arg) { append({ kind: "error", text: "Uso: del <arquivo>" }); break; }
+        try {
+          await WinStorage.delete(normalizePath(arg.startsWith("/") ? arg : joinPath(cwd, arg)));
+          append({ kind: "output", text: `Arquivo excluído: ${arg}` });
+        } catch (err) { append({ kind: "error", text: String(err) }); }
+        break;
+      }
+      case "tree": {
+        const root = arg ? normalizePath(arg) : cwd;
+        const walk = async (dir: string, prefix: string, depth: number) => {
+          if (depth > 2) return;
+          const items = await WinStorage.list(dir);
+          for (let i = 0; i < items.length; i++) {
+            const it = items[i];
+            const last = i === items.length - 1;
+            append({ kind: "output", text: `${prefix}${last ? "└── " : "├── "}${it.name}` });
+            if (it.type === "folder") await walk(it.path, `${prefix}${last ? "    " : "│   "}`, depth + 1);
+          }
+        };
+        append({ kind: "output", text: toWindowsPath(root) });
+        await walk(root, "", 0);
+        break;
+      }
+      case "wallpaper": {
+        if (!arg || !onSetWallpaper) {
+          append({ kind: "error", text: "Uso: wallpaper <caminho-da-imagem>" });
+          break;
+        }
+        const file = normalizePath(arg.startsWith("/") ? arg : joinPath(cwd, arg));
+        const name = file.split("/").pop() ?? "imagem";
+        onSetWallpaper(file, name);
+        append({ kind: "output", text: `Papel de parede definido: ${file}` });
+        break;
+      }
+      case "taskmgr":
+        onOpenApp("taskmgr");
+        append({ kind: "output", text: "Abrindo Gerenciador de Tarefas..." });
+        break;
       case "exit":
         onClose();
         break;
@@ -208,6 +267,20 @@ export function CmdApp({
               const value = input;
               setInput("");
               void run(value);
+            } else if (e.key === "ArrowUp" && history.current.length) {
+              e.preventDefault();
+              hIdx.current = Math.max(0, hIdx.current - 1);
+              setInput(history.current[hIdx.current] ?? "");
+            } else if (e.key === "ArrowDown" && history.current.length) {
+              e.preventDefault();
+              hIdx.current = Math.min(history.current.length, hIdx.current + 1);
+              setInput(history.current[hIdx.current] ?? "");
+            } else if (e.key === "Tab") {
+              e.preventDefault();
+              const prefix = input.trim().toLowerCase();
+              const match = ["help", "dir", "cd", "type", "echo", "start", "wine", "cls", "exit", "tree", "mkdir", "del", "wallpaper", "taskmgr", "systeminfo"]
+                .find((c) => c.startsWith(prefix));
+              if (match) setInput(match + " ");
             }
           }}
           autoComplete="off"

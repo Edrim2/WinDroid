@@ -7,8 +7,8 @@ export function AboutApp() {
         <WindowsLogo size={40} color="#0078d4" />
         <div>
           <div style={{ fontSize: 16, fontWeight: 600 }}>WinDroid</div>
-          <div style={{ fontSize: 12, color: "#666" }}>
-            Interface Windows 10 Enterprise LTSC para Android · v0.3.0
+          <div style={{ fontSize: 12, color: "var(--ui-muted)" }}>
+            Interface Windows 10 Enterprise LTSC para Android · v0.4.0
           </div>
         </div>
       </div>
@@ -17,14 +17,16 @@ export function AboutApp() {
         <strong>Sobre este projeto</strong><br />
         O WinDroid reproduz a experiência visual e o fluxo de trabalho do Windows 10
         Enterprise LTSC em um dispositivo Android, com gerenciador de janelas, menu
-        Iniciar, Explorador, Navegador (WebView), Galeria, Paint, Campo Minado,
-        Reprodutor de Mídia, Bloco de Notas, Calculadora e Prompt de Comando.
+        Iniciar com Live Tiles, temas claros/escuro/preto OLED, widgets, Snap Assist,
+        Explorador do celular, Navegador (WebView), Galeria, Paint, Campo Minado,
+        Reprodutor de Mídia, Gerenciador de Tarefas, Bloco de Notas, Calculadora
+        científica e Prompt de Comando.
         <br /><br />
         Programas Win32 (.exe) são executados por meio de um runtime Wine + Box64
         instalado separadamente (Winlator / Mobox) através da ponte nativa WineBridge.
       </div>
 
-      <div style={{ fontSize: 12, lineHeight: 1.8, color: "#444" }}>
+      <div style={{ fontSize: 12, lineHeight: 1.8, color: "var(--ui-text)" }}>
         <div><strong>Build exibida:</strong> 10.0.19044.1288 (LTSC 2021)</div>
         <div><strong>Licença do WinDroid:</strong> GNU GPL v3</div>
         <div><strong>Código-fonte:</strong> github.com/Edrim2/WinDroid</div>

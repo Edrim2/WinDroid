@@ -40,7 +40,15 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-/** Converte um arquivo de imagem em data URL JPEG comprimida (para caber no armazenamento e caber como papel de parede). */
+/** Data URL original, sem recompressão (para papel de parede em qualidade máxima). */
+export async function fileToOriginalDataUrl(file: File): Promise<string> {
+  if (file.size > 8 * 1024 * 1024) {
+    return compressImageFile(file, 2400, 0.92);
+  }
+  return readAsDataUrl(file);
+}
+
+/** Converte um arquivo de imagem em data URL JPEG comprimida (para miniaturas da galeria). */
 export async function compressImageFile(
   file: File,
   maxDim = 1600,

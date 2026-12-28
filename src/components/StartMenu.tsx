@@ -7,14 +7,16 @@ import {
   RotateCcw,
   Search,
   Settings,
-  X
+  Terminal,
+  X,
+  Activity
 } from "lucide-react";
-import { APP_ORDER, APP_REGISTRY } from "../config/apps";
+import { APP_ORDER, APP_REGISTRY, LIVE_TILES } from "../config/apps";
 import type { AppId } from "../types";
 import { AppIcon } from "./Icons";
 
 const ALIASES: Record<AppId, string> = {
-  explorer: "arquivos pastas este computador gerenciador",
+  explorer: "arquivos pastas este computador gerenciador disco celular fotos",
   browser: "internet web chrome edge firefox navegar site google youtube",
   gallery: "fotos imagens galeria papel de parede wallpaper camera",
   paint: "desenho desenhar pintura canvas salvar imagem",
@@ -24,29 +26,33 @@ const ALIASES: Record<AppId, string> = {
   notepad: "texto txt escrever bloco notas",
   calculator: "calc contas matematica",
   cmd: "terminal console prompt comando",
-  settings: "config configuracoes painel personalizar papel parede",
+  taskmgr: "gerenciador tarefas processos cpu memoria desempenho task manager",
+  settings: "config configuracoes painel personalizar papel parede tema preto",
   about: "sobre versao informacoes licenca"
 };
 
 function normalize(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+  return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
 export function StartMenu({
   light,
+  top = false,
   autoFocusSearch = false,
   onOpenApp,
+  onWebSearch,
+  onOpenRun,
   onClose,
   onPower
 }: {
   light: boolean;
+  top?: boolean;
   autoFocusSearch?: boolean;
   onOpenApp: (id: AppId) => void;
+  onWebSearch: (query: string) => void;
+  onOpenRun: () => void;
   onClose: () => void;
-  onPower: (action: "restart" | "shutdown" | "lock") => void;
+  onPower: (action: "restart" | "shutdown" | "lock" | "taskmgr") => void;
 }) {
   const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
@@ -60,84 +66,49 @@ export function StartMenu({
   }, [autoFocusSearch]);
 
   const nq = normalize(query.trim());
-
   const apps = APP_ORDER.map((id) => APP_REGISTRY[id])
-    .filter((a) =>
-      nq
-        ? normalize(`${a.name} ${a.description} ${ALIASES[a.id]}`).includes(nq)
-        : true
-    )
+    .filter((a) => (nq ? normalize(`${a.name} ${a.description} ${ALIASES[a.id]}`).includes(nq) : true))
     .sort((a, b) => (showAll || nq ? a.name.localeCompare(b.name, "pt-BR") : 0));
 
   return (
-    <div className="start-overlay" onPointerDown={onClose}>
-      <div
-        className={`start-menu ${light ? "light" : ""}`}
-        onPointerDown={(e) => e.stopPropagation()}
-      >
+    <div className={`start-overlay ${top ? "top" : ""}`} onPointerDown={onClose}>
+      <div className={`start-menu ${light ? "light" : ""} ${top ? "top" : ""}`} onPointerDown={(e) => e.stopPropagation()}>
         <div className="start-rail">
-          <button className="rail-btn" title="Usuário" onClick={onClose}>
-            <span
-              style={{
-                width: 28,
-                height: 28,
-                borderRadius: "50%",
-                background: "#0078d4",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontWeight: 600,
-                fontSize: 12
-              }}
-            >
-              WD
-            </span>
+          <button className="rail-btn" title="Gerenciador de Tarefas" onClick={() => { onClose(); onPower("taskmgr"); }}>
+            <Activity size={19} />
           </button>
-          <button
-            className="rail-btn"
-            title="Documentos"
-            onClick={() => onOpenApp("explorer")}
-          >
+          <button className="rail-btn" title="Documentos" onClick={() => onOpenApp("explorer")}>
             <FileText size={20} />
           </button>
-          <button
-            className="rail-btn"
-            title="Explorador de Arquivos"
-            onClick={() => onOpenApp("explorer")}
-          >
+          <button className="rail-btn" title="Fotos / Galeria" onClick={() => onOpenApp("gallery")}>
             <Folder size={20} />
           </button>
-          <button
-            className="rail-btn"
-            title="Configurações"
-            onClick={() => {
-              onOpenApp("settings");
-              onClose();
-            }}
-          >
+          <button className="rail-btn" title="Configurações" onClick={() => { onOpenApp("settings"); onClose(); }}>
             <Settings size={20} />
           </button>
+          <button className="rail-btn" title="Executar (Win+R)" onClick={() => { onClose(); onOpenRun(); }}>
+            <Terminal size={19} />
+          </button>
           <div className="rail-spacer" />
-          <button
-            className="rail-btn"
-            title="Ligar / Desligar"
-            onClick={() => setPowerOpen((v) => !v)}
-          >
+          <button className="rail-btn" title="Ligar / Desligar" onClick={() => setPowerOpen((v) => !v)}>
             <CirclePower size={20} />
           </button>
         </div>
 
-        <div className="start-main">
-          <div
-            className="start-search"
-            onClick={() => inputRef.current?.focus()}
-          >
+        <div className="start-main" style={{ position: "relative" }}>
+          <div className="start-search" onClick={() => inputRef.current?.focus()}>
             <Search size={15} opacity={0.7} />
             <input
               ref={inputRef}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Pesquisar aplicativos..."
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && query.trim()) {
+                  onWebSearch(query.trim());
+                  onClose();
+                }
+              }}
+              placeholder="Pesquisar apps ou na web..."
               autoFocus={autoFocusSearch}
               autoComplete="off"
               autoCorrect="off"
@@ -159,20 +130,49 @@ export function StartMenu({
             )}
           </div>
 
+          {nq && (
+            <button
+              className="start-web-result"
+              onClick={() => {
+                onWebSearch(query.trim());
+                onClose();
+              }}
+            >
+              <Search size={17} />
+              <span>Pesquisar “{query.trim()}” na internet</span>
+            </button>
+          )}
+
+          {!nq && !showAll && (
+            <>
+              <div className="start-section-title">Blocos dinâmicos</div>
+              <div className="start-tiles">
+                {LIVE_TILES.map((id) => {
+                  const a = APP_REGISTRY[id];
+                  return (
+                    <button
+                      key={id}
+                      className="start-tile"
+                      style={{ background: a.tileColor ?? "var(--accent)" }}
+                      onClick={() => { onOpenApp(id); onClose(); }}
+                    >
+                      <AppIcon appId={id} size={26} />
+                      <span className="start-tile-name">{a.shortName}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
+
           <div className="start-section-title">
-            {query
-              ? `Resultados para "${query.trim()}"`
-              : showAll
-                ? "Todos os aplicativos (A-Z)"
-                : "Aplicativos fixados"}
+            {query ? `Aplicativos para “${query.trim()}”` : showAll ? "Todos os aplicativos (A-Z)" : "Aplicativos"}
           </div>
 
           <div className="start-list">
             {apps.length === 0 && (
-              <div style={{ padding: 16, opacity: 0.75, fontSize: 12, lineHeight: 1.5 }}>
-                Nenhum aplicativo encontrado para "{query.trim()}".
-                <br />
-                Tente "calculadora", "notas", "arquivos", "config" ou "cmd".
+              <div style={{ padding: "6px 12px", opacity: 0.75, fontSize: 12, lineHeight: 1.5 }}>
+                Nenhum aplicativo encontrado. Use o botão acima para pesquisar na web.
               </div>
             )}
             {apps.map((app) => (
@@ -194,44 +194,17 @@ export function StartMenu({
           </div>
 
           <div className="start-footer">
-            <button
-              style={{ display: "flex", alignItems: "center", gap: 8 }}
-              onClick={() => {
-                setShowAll((v) => !v);
-                setQuery("");
-              }}
-            >
-              <span>{showAll ? "Fixados" : "Todos os aplicativos"}</span>
+            <button style={{ display: "flex", alignItems: "center", gap: 8 }} onClick={() => { setShowAll((v) => !v); setQuery(""); }}>
+              <span>{showAll ? "Blocos" : "Todos os aplicativos"}</span>
             </button>
             <div className="start-power">
-              <button
-                className="rail-btn"
-                title="Bloquear"
-                onClick={() => {
-                  onClose();
-                  onPower("lock");
-                }}
-              >
+              <button className="rail-btn" title="Bloquear" onClick={() => { onClose(); onPower("lock"); }}>
                 <Lock size={17} />
               </button>
-              <button
-                className="rail-btn"
-                title="Reiniciar"
-                onClick={() => {
-                  onClose();
-                  onPower("restart");
-                }}
-              >
+              <button className="rail-btn" title="Reiniciar" onClick={() => { onClose(); onPower("restart"); }}>
                 <RotateCcw size={17} />
               </button>
-              <button
-                className="rail-btn"
-                title="Desligar"
-                onClick={() => {
-                  onClose();
-                  onPower("shutdown");
-                }}
-              >
+              <button className="rail-btn" title="Desligar" onClick={() => { onClose(); onPower("shutdown"); }}>
                 <CirclePower size={17} />
               </button>
             </div>
@@ -250,7 +223,12 @@ export function StartMenu({
                 zIndex: 20
               }}
             >
-              {(["lock", "restart", "shutdown"] as const).map((action) => (
+              {([
+                ["lock", "Bloquear"],
+                ["restart", "Reiniciar"],
+                ["shutdown", "Desligar"],
+                ["taskmgr", "Gerenciador de Tarefas"]
+              ] as const).map(([action, label]) => (
                 <button
                   key={action}
                   className="context-item"
@@ -260,11 +238,7 @@ export function StartMenu({
                     onPower(action);
                   }}
                 >
-                  {action === "lock"
-                    ? "Bloquear"
-                    : action === "restart"
-                      ? "Reiniciar"
-                      : "Desligar"}
+                  {label}
                 </button>
               ))}
             </div>

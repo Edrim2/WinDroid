@@ -9,5 +9,6 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         registerPlugin(WineBridgePlugin.class);
         registerPlugin(BrowserPlugin.class);
+        registerPlugin(SystemBridgePlugin.class);
     }
 }

@@ -29,6 +29,7 @@ export interface BrowserPlugin {
   goBack(): Promise<void>;
   goForward(): Promise<void>;
   reload(): Promise<void>;
+  openExternal(o: { url: string }): Promise<void>;
   close(): Promise<void>;
   getState(): Promise<BrowserState>;
   addListener(
@@ -53,6 +54,7 @@ const WebBrowserStub: BrowserPlugin = {
   goForward: noop,
   reload: noop,
   close: noop,
+  openExternal: noop,
   async getState() {
     return {};
   },

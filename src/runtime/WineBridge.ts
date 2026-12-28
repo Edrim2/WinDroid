@@ -31,7 +31,7 @@ function webRuntime(): RuntimeInfo {
     platform: "web",
     launchers: [],
     prefixReady: false,
-    version: "0.1.0 (shell web)",
+    version: "0.4.0 (shell web)",
     details:
       "Você está no modo navegador. No Android, o plugin WineBridge detecta " +
       "Winlator/Mobox e permite lançar .exe com Wine + Box64."
@@ -79,7 +79,7 @@ export async function getRuntimeInfo(): Promise<RuntimeInfo> {
       platform: "android",
       launchers: [],
       prefixReady: false,
-      version: "0.1.0",
+      version: "0.4.0",
       details: `Falha ao consultar o plugin nativo: ${String(err)}`
     };
   }

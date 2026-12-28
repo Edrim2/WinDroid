@@ -107,6 +107,15 @@ export function AppIcon({ appId, size = 28 }: { appId: AppId; size?: number }) {
           <path d="m11 21 6 4-6 4m9 0h11" stroke="#fff" strokeWidth="2.5" fill="none" strokeLinecap="round" />
         </svg>
       );
+    case "taskmgr":
+      return (
+        <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="4" y="8" width="40" height="32" rx="2" fill="#1f1f1f" stroke="#666" strokeWidth="2" />
+          <path d="M9 14h30v20H9Z" fill="#0d1f30" />
+          <path d="M13 30l5-7 5 4 5-9 6 5" stroke="#39d353" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+          <path d="M13 17h22" stroke="#0078d4" strokeWidth="1.5" opacity="0.6" />
+        </svg>
+      );
     case "settings":
       return (
         <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">

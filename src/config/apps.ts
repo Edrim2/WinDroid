@@ -5,11 +5,12 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     id: "explorer",
     name: "Explorador de Arquivos",
     shortName: "Explorador",
-    description: "Navegue pelas pastas e arquivos do dispositivo",
+    description: "Navegue pelas pastas e arquivos do celular",
     category: "sistema",
-    defaultWidth: 620,
-    defaultHeight: 440,
-    singleInstance: false
+    defaultWidth: 660,
+    defaultHeight: 470,
+    singleInstance: false,
+    tileColor: "#e6a100"
   },
   browser: {
     id: "browser",
@@ -17,19 +18,21 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     shortName: "Navegador",
     description: "Navegue na internet (WebView nativo)",
     category: "acessorio",
-    defaultWidth: 660,
-    defaultHeight: 500,
-    singleInstance: false
+    defaultWidth: 720,
+    defaultHeight: 540,
+    singleInstance: false,
+    tileColor: "#0078d4"
   },
   gallery: {
     id: "gallery",
     name: "Galeria de Fotos",
     shortName: "Galeria",
-    description: "Veja fotos da galeria e use como papel de parede",
+    description: "Veja fotos e use como papel de parede",
     category: "acessorio",
-    defaultWidth: 600,
-    defaultHeight: 460,
-    singleInstance: true
+    defaultWidth: 620,
+    defaultHeight: 470,
+    singleInstance: true,
+    tileColor: "#00a4ef"
   },
   notepad: {
     id: "notepad",
@@ -37,29 +40,32 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     shortName: "Bloco de Notas",
     description: "Crie e edite arquivos de texto",
     category: "acessorio",
-    defaultWidth: 520,
-    defaultHeight: 400,
-    singleInstance: false
+    defaultWidth: 540,
+    defaultHeight: 420,
+    singleInstance: false,
+    tileColor: "#4c4a48"
   },
   paint: {
     id: "paint",
     name: "Paint",
     shortName: "Paint",
-    description: "Desenhe e salve imagens em Documentos",
+    description: "Desenhe e salve imagens",
     category: "acessorio",
-    defaultWidth: 620,
-    defaultHeight: 470,
-    singleInstance: false
+    defaultWidth: 640,
+    defaultHeight: 480,
+    singleInstance: false,
+    tileColor: "#ca5010"
   },
   calculator: {
     id: "calculator",
     name: "Calculadora",
     shortName: "Calculadora",
-    description: "Calculadora padrão do Windows",
+    description: "Calculadora padrão e científica",
     category: "acessorio",
-    defaultWidth: 330,
-    defaultHeight: 450,
-    singleInstance: true
+    defaultWidth: 340,
+    defaultHeight: 460,
+    singleInstance: true,
+    tileColor: "#2b579a"
   },
   minesweeper: {
     id: "minesweeper",
@@ -67,9 +73,10 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     shortName: "Campo Minado",
     description: "O clássico jogo de deduzir as minas",
     category: "acessorio",
-    defaultWidth: 380,
-    defaultHeight: 440,
-    singleInstance: true
+    defaultWidth: 390,
+    defaultHeight: 460,
+    singleInstance: true,
+    tileColor: "#107c10"
   },
   media: {
     id: "media",
@@ -77,9 +84,10 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     shortName: "Mídia",
     description: "Reproduza músicas e áudios do celular",
     category: "acessorio",
-    defaultWidth: 440,
-    defaultHeight: 380,
-    singleInstance: true
+    defaultWidth: 450,
+    defaultHeight: 390,
+    singleInstance: true,
+    tileColor: "#744da9"
   },
   cmd: {
     id: "cmd",
@@ -87,19 +95,32 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     shortName: "CMD",
     description: "Console de comandos do WinDroid",
     category: "sistema",
-    defaultWidth: 580,
-    defaultHeight: 380,
-    singleInstance: true
+    defaultWidth: 600,
+    defaultHeight: 400,
+    singleInstance: true,
+    tileColor: "#1b1b1b"
+  },
+  taskmgr: {
+    id: "taskmgr",
+    name: "Gerenciador de Tarefas",
+    shortName: "Tarefas",
+    description: "Processos, desempenho e memória do dispositivo",
+    category: "sistema",
+    defaultWidth: 620,
+    defaultHeight: 460,
+    singleInstance: true,
+    tileColor: "#0063b1"
   },
   settings: {
     id: "settings",
     name: "Configurações",
     shortName: "Configurações",
-    description: "Personalização, papel de parede e runtime Wine/Box64",
+    description: "Personalização, temas, papel de parede e Wine",
     category: "sistema",
-    defaultWidth: 620,
-    defaultHeight: 450,
-    singleInstance: true
+    defaultWidth: 660,
+    defaultHeight: 490,
+    singleInstance: true,
+    tileColor: "#0078d4"
   },
   wine: {
     id: "wine",
@@ -107,9 +128,10 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     shortName: "Wine / Box64",
     description: "Gerencie o runtime de aplicativos Windows e lance .exe",
     category: "runtime",
-    defaultWidth: 600,
-    defaultHeight: 460,
-    singleInstance: true
+    defaultWidth: 610,
+    defaultHeight: 470,
+    singleInstance: true,
+    tileColor: "#e81123"
   },
   about: {
     id: "about",
@@ -117,9 +139,10 @@ export const APP_REGISTRY: Record<AppId, AppDefinition> = {
     shortName: "Sobre",
     description: "Informações do sistema e licença",
     category: "sistema",
-    defaultWidth: 480,
-    defaultHeight: 380,
-    singleInstance: true
+    defaultWidth: 490,
+    defaultHeight: 390,
+    singleInstance: true,
+    tileColor: "#4c4a48"
   }
 };
 
@@ -134,6 +157,7 @@ export const APP_ORDER: AppId[] = [
   "minesweeper",
   "media",
   "cmd",
+  "taskmgr",
   "settings",
   "about"
 ];
@@ -141,18 +165,36 @@ export const APP_ORDER: AppId[] = [
 export const PINNED_TASKBAR: AppId[] = [
   "explorer",
   "browser",
+  "gallery",
   "media",
   "notepad",
   "settings"
 ];
 
+export const LIVE_TILES: AppId[] = ["browser", "gallery", "paint", "media", "minesweeper", "calculator", "wine", "explorer"];
+
 export const DEFAULT_SETTINGS: WinDroidSettings = {
   wallpaper: "ltsc",
   wallpaperCustom: null,
+  wallpaperFit: "cover",
+  wallpaperDim: 0.12,
+  theme: "dark",
+  iconSize: "medium",
+  iconLabels: true,
+  showDesktopIcons: true,
+  desktopWidgets: true,
+  quickNotes: "Minhas notas rápidas\n• Arraste uma janela para a borda para encaixar\n• Toque com 2 dedos / toque longo no desktop para personalizar",
   accent: "#0078d4",
   darkTaskbar: true,
   showWatermark: true,
   bootAnimation: true,
+  animations: true,
+  sounds: true,
+  taskbarAlign: "left",
+  taskbarPosition: "bottom",
+  taskbarCompact: false,
+  taskbarTransparent: false,
+  hiddenShortcuts: [],
   launcherPackage: "com.winlator",
   launcherActivity: "",
   winePrefixPath: "/sdcard/windroid/prefix",
