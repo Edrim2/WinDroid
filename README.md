@@ -59,7 +59,9 @@ Requisitos: Node.js 20+.
 
 ```bash
 npm run dev     # prévia em http://127.0.0.1:4173
-npm run check   # valida a sintaxe de todos os módulos ES
+npm run check   # sintaxe de todos os módulos ES + imports/exports válidos
+npm run smoke   # boot completo (boot → bloqueio → login → desktop) em jsdom
+npm test        # check + smoke
 ```
 
 ### GitHub Pages
