@@ -1,0 +1,96 @@
+/* WinDroid — tokens de design (espaçamentos múltiplos de 4px) */
+:root {
+  --font-ui: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.12);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.16);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.24);
+  --shadow-lg: 0 20px 56px rgba(0, 0, 0, 0.36);
+  --shadow-glow: 0 0 0 1px var(--accent-soft), 0 8px 24px rgba(0, 0, 0, 0.24);
+
+  --dur-fast: 160ms;
+  --dur-normal: 220ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --accent: #6478ff;
+  --accent-2: #38d6c4;
+  --accent-soft: rgba(100, 120, 255, 0.35);
+  --accent-contrast: #ffffff;
+}
+
+/* Temas */
+html[data-theme="dark"] {
+  --text: #f2f4fb;
+  --text-muted: #a4adc4;
+  --text-dim: #6e7892;
+  --surface: #1b2030;
+  --surface-2: #232a3e;
+  --surface-3: #2d3650;
+  --surface-glass: rgba(20, 25, 40, 0.72);
+  --surface-glass-strong: rgba(18, 22, 36, 0.9);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --hover: rgba(255, 255, 255, 0.08);
+  --pressed: rgba(255, 255, 255, 0.14);
+  --disabled: rgba(255, 255, 255, 0.32);
+  --selection: rgba(100, 120, 255, 0.28);
+  --scrim: rgba(4, 7, 18, 0.52);
+  --taskbar: rgba(17, 21, 35, 0.82);
+  --focus-ring: 0 0 0 2px var(--accent);
+}
+
+html[data-theme="light"] {
+  --text: #1a2035;
+  --text-muted: #57617d;
+  --text-dim: #7d87a1;
+  --surface: #ffffff;
+  --surface-2: #f2f5fb;
+  --surface-3: #e5eaf5;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --surface-glass-strong: rgba(255, 255, 255, 0.94);
+  --border: rgba(20, 30, 60, 0.12);
+  --border-strong: rgba(20, 30, 60, 0.22);
+  --hover: rgba(20, 30, 60, 0.06);
+  --pressed: rgba(20, 30, 60, 0.12);
+  --disabled: rgba(20, 30, 60, 0.32);
+  --selection: rgba(100, 120, 255, 0.18);
+  --scrim: rgba(20, 28, 50, 0.32);
+  --taskbar: rgba(245, 248, 255, 0.86);
+  --focus-ring: 0 0 0 2px var(--accent);
+}
+
+/* 6 cores de destaque */
+html[data-accent="indigo"] { --accent: #6478ff; --accent-2: #38d6c4; --accent-soft: rgba(100, 120, 255, 0.35); }
+html[data-accent="ocean"]  { --accent: #1e9ef0; --accent-2: #5ce1e6; --accent-soft: rgba(30, 158, 240, 0.35); }
+html[data-accent="emerald"]{ --accent: #19b87a; --accent-2: #86e39f; --accent-soft: rgba(25, 184, 122, 0.35); }
+html[data-accent="amber"]  { --accent: #e89a1c; --accent-2: #ffd66b; --accent-soft: rgba(232, 154, 28, 0.35); }
+html[data-accent="rose"]   { --accent: #e8557f; --accent-2: #ffa5b8; --accent-soft: rgba(232, 85, 127, 0.35); }
+html[data-accent="violet"] { --accent: #9a68f5; --accent-2: #d2a6ff; --accent-soft: rgba(154, 104, 245, 0.35); }
+
+/* Desligar todas as animações */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}

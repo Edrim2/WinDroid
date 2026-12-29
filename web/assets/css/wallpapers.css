@@ -1,0 +1,64 @@
+/* WinDroid — 6 papéis de parede feitos apenas em CSS */
+.wd-root[data-wallpaper="aurora"],
+html[data-wallpaper="aurora"] .wd-wallpaper,
+.wd-wallpaper[data-preview="aurora"] {
+  background-image:
+    radial-gradient(ellipse 55% 45% at 22% 24%, rgba(100, 120, 255, 0.58), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 78% 30%, rgba(56, 214, 196, 0.42), transparent 72%),
+    radial-gradient(ellipse 65% 55% at 52% 88%, rgba(154, 104, 245, 0.42), transparent 70%),
+    linear-gradient(155deg, #0b1026 0%, #162048 48%, #0a1b2e 100%);
+}
+
+html[data-wallpaper="dunes"] .wd-wallpaper,
+.wd-wallpaper[data-preview="dunes"] {
+  background-image:
+    radial-gradient(ellipse 90% 45% at 15% 100%, rgba(247, 160, 96, 0.85), transparent 65%),
+    radial-gradient(ellipse 85% 40% at 85% 100%, rgba(226, 91, 118, 0.7), transparent 62%),
+    radial-gradient(circle at 72% 24%, rgba(255, 224, 158, 0.75) 0 5%, transparent 6%),
+    linear-gradient(180deg, #2b2350 0%, #874c72 45%, #e08b6a 82%, #f6c089 100%);
+}
+
+html[data-wallpaper="mesh"] .wd-wallpaper,
+.wd-wallpaper[data-preview="mesh"] {
+  background-image:
+    radial-gradient(circle at 18% 22%, #4c8dff 0, transparent 45%),
+    radial-gradient(circle at 82% 18%, #e968a6 0, transparent 42%),
+    radial-gradient(circle at 70% 76%, #ffc15e 0, transparent 44%),
+    radial-gradient(circle at 25% 82%, #3cd8b6 0, transparent 45%),
+    linear-gradient(135deg, #141a38, #251a3a);
+}
+
+html[data-wallpaper="grid"] .wd-wallpaper,
+.wd-wallpaper[data-preview="grid"] {
+  background-color: #080d1a;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 50% 40%, rgba(36, 180, 255, 0.25), transparent 70%),
+    linear-gradient(rgba(76, 180, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(76, 180, 255, 0.12) 1px, transparent 1px);
+  background-size: auto, 32px 32px, 32px 32px;
+}
+
+html[data-wallpaper="glass"] .wd-wallpaper,
+.wd-wallpaper[data-preview="glass"] {
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0 25%, transparent 25% 50%, rgba(255, 255, 255, 0.14) 50% 75%, transparent 75%),
+    radial-gradient(ellipse 70% 60% at 30% 30%, rgba(147, 197, 253, 0.75), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 75% 75%, rgba(216, 180, 254, 0.75), transparent 70%),
+    linear-gradient(160deg, #c9d8f5, #e7d8f7 55%, #cdece9);
+}
+
+html[data-wallpaper="midnight"] .wd-wallpaper,
+.wd-wallpaper[data-preview="midnight"] {
+  background-color: #050a18;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 28% 62%, #cfe4ff, transparent),
+    radial-gradient(2px 2px at 44% 24%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 61% 72%, #bcd8ff, transparent),
+    radial-gradient(1.5px 1.5px at 78% 16%, #ffffff, transparent),
+    radial-gradient(2px 2px at 88% 54%, #e3f0ff, transparent),
+    radial-gradient(1.5px 1.5px at 35% 86%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 68% 42%, #ffffff, transparent),
+    radial-gradient(ellipse 70% 50% at 50% 110%, rgba(76, 116, 255, 0.3), transparent 70%),
+    linear-gradient(180deg, #030712, #0a1430 65%, #0b1b3a);
+}

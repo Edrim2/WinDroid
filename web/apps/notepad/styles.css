@@ -1,0 +1,32 @@
+/* Bloco de Notas */
+.np-tabs { display: flex; background: var(--surface-2); border-bottom: 1px solid var(--border); overflow-x: auto; flex: 0 0 auto; }
+.np-tab {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  font-size: 12px;
+  color: var(--text-muted);
+  border-right: 1px solid var(--border);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.np-tab:hover { background: var(--hover); }
+.np-tab.active { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: inset 0 -2px var(--accent); }
+.np-tab .wd-win-btn { width: 20px; height: 20px; }
+.np-findbar { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); background: var(--surface-2); border-bottom: 1px solid var(--border); flex: 0 0 auto; }
+.np-findbar .wd-field { height: 30px; max-width: 180px; font-size: 12px; }
+.np-wrap { flex: 1; min-height: 0; padding: var(--sp-2); display: flex; }
+.np-editor {
+  flex: 1;
+  resize: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: var(--sp-3);
+  background: var(--surface);
+  color: var(--text);
+  line-height: 1.55;
+  font-family: var(--font-mono);
+  tab-size: 4;
+}
+.np-editor:focus { box-shadow: none; }

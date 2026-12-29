@@ -1,0 +1,133 @@
+/* Menu Iniciar */
+.wd-start {
+  position: absolute;
+  left: 50%;
+  bottom: calc(56px + var(--sp-3));
+  transform: translateX(-50%);
+  z-index: 250;
+  width: min(600px, calc(100vw - 24px));
+  height: min(640px, calc(100vh - 76px));
+  display: flex;
+  flex-direction: column;
+  padding: var(--sp-5) var(--sp-6) 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-glass-strong);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(24px);
+  animation: wd-start-in var(--dur-normal) var(--ease) both;
+}
+@keyframes wd-start-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+.wd-start-search {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  height: 40px;
+  padding: 0 var(--sp-4);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.wd-start-search:focus-within { border-color: var(--accent); box-shadow: var(--focus-ring); }
+.wd-start-search input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+}
+.wd-start-search input::placeholder { color: var(--text-dim); }
+.wd-start-scroll { flex: 1; overflow-y: auto; padding: var(--sp-4) 0; }
+.wd-start-title, .wd-start-head-row {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: var(--sp-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wd-start-pinned {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-2);
+}
+.wd-start-tile {
+  min-height: 92px;
+  padding: var(--sp-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  color: var(--text);
+  font-size: 11px;
+  text-align: center;
+  transition: background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.wd-start-tile:hover { background: var(--surface-3); border-color: var(--accent-soft); }
+.wd-start-tile:active { transform: scale(0.96); }
+.wd-start-tile:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.wd-start-tile span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.wd-start-list { display: flex; flex-direction: column; gap: 2px; }
+.wd-start-row {
+  min-height: 40px;
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: 13px;
+  color: var(--text);
+  text-align: left;
+}
+.wd-start-row:hover { background: var(--hover); }
+.wd-start-row:active { background: var(--pressed); transform: scale(0.99); }
+.wd-start-row:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.wd-start-row small { margin-left: auto; font-size: 10px; color: var(--text-dim); }
+.wd-start-best {
+  width: 100%;
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--accent-soft);
+  background: var(--selection);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--text);
+  text-align: left;
+  margin-bottom: var(--sp-4);
+}
+.wd-start-best:hover { background: var(--pressed); }
+.wd-start-best:active { transform: scale(0.99); }
+.wd-start-best span { display: flex; flex-direction: column; }
+.wd-start-best small { color: var(--text-muted); font-size: 11px; }
+.wd-start-footer {
+  margin: 0 calc(var(--sp-6) * -1);
+  padding: var(--sp-3) var(--sp-6);
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wd-start-user {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-3);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--text);
+}
+.wd-start-user:hover { background: var(--hover); }
+.wd-start-user:active { transform: scale(0.97); }
+.wd-start-user:focus-visible { outline: none; box-shadow: var(--focus-ring); }

@@ -1,0 +1,105 @@
+/* Barra de tarefas */
+.wd-taskbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 56px;
+  z-index: 200;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 var(--sp-3);
+  background: var(--taskbar);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+}
+.wd-tb-left { display: flex; gap: var(--sp-1); align-items: center; }
+.wd-tb-center { display: flex; gap: var(--sp-1); align-items: center; justify-content: center; }
+.wd-tb-right { display: flex; gap: var(--sp-1); align-items: center; justify-content: flex-end; }
+
+.wd-tb-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  color: var(--text);
+}
+.wd-tb-btn:hover:not(:disabled) { background: var(--hover); }
+.wd-tb-btn:active:not(:disabled) { transform: scale(0.94); }
+.wd-tb-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+.wd-taskbar-app {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  color: var(--text);
+}
+.wd-taskbar-app:hover:not(:disabled) { background: var(--hover); }
+.wd-taskbar-app:active:not(:disabled) { transform: scale(0.94); }
+.wd-taskbar-app:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.wd-taskbar-app.focused { background: var(--pressed); }
+.wd-tb-indicator {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 16px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  transition: transform var(--dur-fast) var(--ease);
+}
+.wd-taskbar-app.running .wd-tb-indicator { transform: translateX(-50%) scaleX(1); }
+.wd-taskbar-app.focused .wd-tb-indicator { width: 24px; }
+
+.wd-tb-clock {
+  height: 40px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--text);
+}
+.wd-tb-clock:hover { background: var(--hover); }
+.wd-tb-clock:active { transform: scale(0.97); }
+.wd-tb-date { font-size: 10px; color: var(--text-muted); }
+.wd-tb-show { width: 8px; height: 40px; border-left: 1px solid var(--border); border-radius: 0; }
+.wd-tb-show:hover { background: var(--hover); }
+
+/* Miniatura simples ao passar o mouse */
+.wd-task-preview {
+  position: absolute;
+  z-index: 300;
+  width: min(280px, calc(100vw - 16px));
+  padding: var(--sp-2);
+  border-radius: var(--radius-md);
+  background: var(--surface-glass-strong);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(18px);
+  animation: wd-menu-in var(--dur-fast) var(--ease) both;
+}
+.wd-tp-head { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2); font-size: 12px; }
+.wd-tp-head span { margin-left: auto; color: var(--text-dim); font-size: 11px; }
+.wd-tp-rows { display: flex; flex-direction: column; gap: 4px; }
+.wd-tp-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2);
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+  cursor: pointer;
+}
+.wd-tp-row:hover { background: var(--hover); }
+.wd-tp-row > span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wd-tp-row .wd-win-btn { width: 26px; height: 26px; }

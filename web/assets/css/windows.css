@@ -1,0 +1,102 @@
+/* Vínculos e janelas */
+.wd-window-layer { position: absolute; inset: 0; pointer-events: none; z-index: 100; }
+.wd-window-layer > * { pointer-events: auto; }
+
+.wd-window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 240px;
+  min-height: 180px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transform-origin: center center;
+}
+.wd-window.active { box-shadow: var(--shadow-glow), var(--shadow-lg); border-color: var(--accent-soft); }
+.wd-window[hidden] { display: none; }
+.wd-window-open { animation: wd-win-open var(--dur-normal) var(--ease) both; }
+.wd-window-close { animation: wd-win-close var(--dur-fast) var(--ease) both; }
+@keyframes wd-win-open {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes wd-win-close {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.96); }
+}
+
+.wd-titlebar {
+  height: 40px;
+  flex: 0 0 40px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-2) 0 var(--sp-4);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  cursor: default;
+  touch-action: none;
+  user-select: none;
+}
+.wd-title-icon { display: flex; opacity: 0.9; }
+.wd-title-text { flex: 1; font-size: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; }
+.wd-title-actions { display: flex; gap: 2px; }
+.wd-win-btn {
+  width: 40px;
+  height: 32px;
+  border-radius: var(--radius-xs);
+  display: grid;
+  place-items: center;
+  color: var(--text);
+}
+.wd-win-btn:hover:not(:disabled) { background: var(--hover); }
+.wd-win-btn:active:not(:disabled) { background: var(--pressed); transform: scale(0.94); }
+.wd-win-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.wd-win-btn.danger:hover:not(:disabled) { background: #e04f62; color: #fff; }
+
+.wd-window-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+  background: var(--surface);
+}
+.wd-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-6);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.wd-empty small { font-size: 12px; color: var(--text-dim); }
+
+/* 8 direções de redimensionamento */
+.wd-resize { position: absolute; z-index: 10; touch-action: none; }
+.wd-resize-n { top: 0; left: 10px; right: 10px; height: 6px; cursor: ns-resize; }
+.wd-resize-s { bottom: 0; left: 10px; right: 10px; height: 6px; cursor: ns-resize; }
+.wd-resize-e { right: 0; top: 10px; bottom: 10px; width: 6px; cursor: ew-resize; }
+.wd-resize-w { left: 0; top: 10px; bottom: 10px; width: 6px; cursor: ew-resize; }
+.wd-resize-ne { top: 0; right: 0; width: 12px; height: 12px; cursor: nesw-resize; }
+.wd-resize-nw { top: 0; left: 0; width: 12px; height: 12px; cursor: nwse-resize; }
+.wd-resize-se { bottom: 0; right: 0; width: 16px; height: 16px; cursor: nwse-resize; }
+.wd-resize-sw { bottom: 0; left: 0; width: 12px; height: 12px; cursor: nesw-resize; }
+
+.wd-snap-preview {
+  position: absolute;
+  z-index: 90;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-lg);
+  background: var(--selection);
+  pointer-events: none;
+  animation: wd-fade-in var(--dur-fast) var(--ease) both;
+}
+.wd-snap-preview[hidden] { display: none; }

@@ -1,0 +1,8 @@
+/* Paint */
+.pt-colors { display: flex; align-items: center; gap: 3px; }
+.pt-swatch { width: 20px; height: 20px; border: 1px solid var(--border-strong); border-radius: var(--radius-xs); }
+.pt-swatch:hover { transform: scale(1.12); }
+.pt-swatch.on { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pt-colors input[type="color"] { width: 24px; height: 24px; border: 0; background: none; cursor: pointer; padding: 0; }
+.pt-canvas-wrap { flex: 1; min-height: 0; overflow: auto; background: var(--surface-3); display: grid; place-items: center; padding: var(--sp-2); }
+.pt-canvas { width: 100%; max-width: 960px; aspect-ratio: 960 / 600; background: #fff; border-radius: var(--radius-xs); box-shadow: var(--shadow-sm); touch-action: none; cursor: crosshair; }

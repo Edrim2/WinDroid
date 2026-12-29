@@ -1,0 +1,23 @@
+/* Configurações */
+.st-body { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-5); }
+.st-body h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); margin: var(--sp-5) 0 var(--sp-2); }
+.st-body h3:first-child { margin-top: 0; }
+.st-row { display: flex; gap: var(--sp-2); align-items: center; flex-wrap: wrap; }
+.st-accent { width: 32px; height: 32px; border-radius: var(--radius-full); border: 2px solid transparent; transition: transform var(--dur-fast) var(--ease); }
+.st-accent:hover { transform: scale(1.12); }
+.st-accent:active { transform: scale(0.94); }
+.st-accent.on { box-shadow: 0 0 0 2px var(--text); }
+.st-walls { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); }
+.st-wall { padding: 4px; border-radius: var(--radius-sm); border: 2px solid var(--border); background: var(--surface-2); color: var(--text); display: flex; flex-direction: column; gap: 4px; }
+.st-wall:hover { border-color: var(--accent-soft); }
+.st-wall.on { border-color: var(--accent); }
+.st-wall > span.wd-wallpaper { display: block; height: 52px; border-radius: var(--radius-xs); position: static; }
+.st-wall em { font-size: 10px; font-style: normal; text-align: center; }
+.st-check { display: flex; align-items: center; gap: var(--sp-2); font-size: 12px; padding: 4px 0; color: var(--text); cursor: pointer; }
+.st-check input { accent-color: var(--accent); }
+.st-label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+.st-pinned { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 2px var(--sp-3); }
+.st-info { padding: var(--sp-3); border-radius: var(--radius-md); background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; line-height: 1.8; }
+.st-note { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+.wd-btn.danger { color: #ff8b9a; border-color: rgba(232, 85, 127, 0.4); }
+.wd-btn.danger:hover { background: #e04f62; color: #fff; border-color: #e04f62; }

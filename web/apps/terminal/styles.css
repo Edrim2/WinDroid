@@ -1,0 +1,9 @@
+/* Terminal */
+.term-root { background: #0b0f18; color: #d9e2f2; font-family: var(--font-mono); font-size: 12px; }
+.term-screen { flex: 1; min-height: 0; overflow-y: auto; padding: var(--sp-3); line-height: 1.55; white-space: pre-wrap; word-break: break-word; cursor: text; }
+.term-line.out { color: #b9c6de; }
+.term-line.in { color: #fff; }
+.term-line.err { color: #ff8b9a; }
+.term-input-row { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-top: 1px solid rgba(255,255,255,.1); }
+.term-prompt { color: #6ee7c8; white-space: nowrap; }
+.term-input { flex: 1; background: transparent; border: 0; outline: 0; color: #fff; font-family: inherit; font-size: inherit; caret-color: var(--accent); }
