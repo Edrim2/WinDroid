@@ -28,7 +28,6 @@ const start = new StartMenu(windows, desktop);
 const taskbar = new Taskbar(document.getElementById("wd-taskbar"), windows, start);
 
 const fs = new VirtualFS();
-await fs.init();
 
 bus.fs = fs;
 bus.desktop = desktop;
@@ -46,6 +45,13 @@ bus.on("session:unlock", () => {
 });
 
 Boot.start();
+window.__WD_BOOTED__ = true;
+
+// Banco de arquivos em segundo plano: nunca bloqueia nem derruba o boot.
+fs.init().catch((err) => {
+  console.error("[WinDroid] fs.init", err);
+  notifications.notify("Armazenamento", "Falha ao abrir o banco de arquivos — valerá só nesta sessão.", "info");
+});
 
 // Offline: registra o service worker (GitHub Pages e servidores locais).
 if ("serviceWorker" in navigator && /^(http|https):$/.test(location.protocol)) {

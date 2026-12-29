@@ -8,10 +8,13 @@
   "scripts": {
     "dev": "node scripts/serve.js",
     "check": "node scripts/check.js",
+    "smoke": "node scripts/smoke.js",
+    "test": "node scripts/check.js && node scripts/smoke.js",
     "android:sync": "npm run check && cap sync android"
   },
   "devDependencies": {
     "@capacitor/android": "^6.2.0",
-    "@capacitor/cli": "^6.2.0"
+    "@capacitor/cli": "^6.2.0",
+    "jsdom": "^31.3.0"
   }
 }

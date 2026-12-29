@@ -17,19 +17,33 @@ export class VirtualFS {
   #db = null;
   #nodes = new Map();
   #rootId = "root";
+  #ready = null;
 
-  async init() {
-    if (this.#db) return this;
-    this.#db = await new Promise((resolve, reject) => {
-      const req = indexedDB.open(DB_NAME, 1);
-      req.onupgradeneeded = () => {
-        const db = req.result;
-        if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "id" });
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-    this.#nodes = new Map(await this.#allFromDb());
+  init() {
+    if (!this.#ready) this.#ready = this.#init();
+    return this.#ready;
+  }
+
+  async #init() {
+    try {
+      this.#db = await new Promise((resolve, reject) => {
+        if (typeof indexedDB === "undefined") { reject(new Error("IndexedDB indisponível")); return; }
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: "id" });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error("Falha ao abrir o IndexedDB"));
+        setTimeout(() => reject(new Error("IndexedDB sem resposta em 4 s")), 4000);
+      });
+      this.#nodes = new Map(await this.#allFromDb());
+    } catch (err) {
+      // Sem persistência: o sistema segue funcionando só em memória.
+      console.warn("[WinDroid] IndexedDB indisponível — arquivos só em memória.", err);
+      this.#db = null;
+      this.#nodes = new Map();
+    }
     if (!this.#nodes.has(this.#rootId)) {
       await this.#put({ id: this.#rootId, parent: null, name: "WinDroid", type: "folder", created: now(), modified: now(), trashed: false });
       for (const name of SEED) await this.mkdir(this.#rootId, name, true);
@@ -60,23 +74,27 @@ export class VirtualFS {
 
   async #put(node) {
     this.#nodes.set(node.id, node);
-    await new Promise((resolve, reject) => {
-      const tx = this.#db.transaction(STORE, "readwrite");
-      tx.objectStore(STORE).put(node);
-      tx.oncomplete = resolve;
-      tx.onerror = () => reject(tx.error);
-    });
+    if (this.#db) {
+      await new Promise((resolve, reject) => {
+        const tx = this.#db.transaction(STORE, "readwrite");
+        tx.objectStore(STORE).put(node);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    }
     bus.emit("fs:change");
   }
 
   async #delete(id) {
     this.#nodes.delete(id);
-    await new Promise((resolve, reject) => {
-      const tx = this.#db.transaction(STORE, "readwrite");
-      tx.objectStore(STORE).delete(id);
-      tx.oncomplete = resolve;
-      tx.onerror = () => reject(tx.error);
-    });
+    if (this.#db) {
+      await new Promise((resolve, reject) => {
+        const tx = this.#db.transaction(STORE, "readwrite");
+        tx.objectStore(STORE).delete(id);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+    }
     bus.emit("fs:change");
   }
 

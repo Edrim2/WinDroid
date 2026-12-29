@@ -87,4 +87,5 @@ export function showMenu({ x, y, title = "", items = [] }) {
   return el;
 }
 
+export { close as closeMenu };
 export const contextMenu = { show: showMenu, close };

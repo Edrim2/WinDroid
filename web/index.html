@@ -22,6 +22,37 @@
 </head>
 <body>
   <div id="wd-root" aria-label="WinDroid"></div>
+  <!-- Diagnóstico: roda em JS clássico, antes de qualquer módulo, e reporta falhas na própria tela. -->
+  <script>
+    (function () {
+      var last = "";
+      function panel(msg, full) {
+        var el = document.getElementById("wd-diag");
+        if (!el) {
+          el = document.createElement("div");
+          el.id = "wd-diag";
+          document.body.appendChild(el);
+        }
+        el.className = full ? "wd-diag wd-diag-full" : "wd-diag";
+        el.textContent = "WinDroid — erro de inicialização\n\n" + msg;
+        if (!full) el.onclick = function () { el.remove(); };
+      }
+      window.addEventListener("error", function (e) {
+        last = (e.message || "erro desconhecido") + "\n" + (e.filename || "") + ":" + (e.lineno || "");
+        panel(last, !window.__WD_BOOTED__);
+      });
+      window.addEventListener("unhandledrejection", function (e) {
+        var r = e.reason;
+        last = "Promise rejeitada: " + (r && (r.stack || r.message) ? (r.stack || r.message) : String(r));
+        panel(last, !window.__WD_BOOTED__);
+      });
+      setTimeout(function () {
+        if (!window.__WD_BOOTED__) {
+          panel(last || "O módulo principal (core/main.js) não executou.\n\nProvável incompatibilidade de sintaxe com este WebView.\nAbra http://127.0.0.1:4173 no navegador do computador para confirmar.", true);
+        }
+      }, 4000);
+    })();
+  </script>
   <script type="module" src="./core/main.js"></script>
 </body>
 </html>
