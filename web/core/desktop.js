@@ -14,6 +14,7 @@ const KEY_TRASH = "wd.trash.v1";
 
 const DEFAULTS = [
   { name: "Este Computador", kind: "shortcut", icon: "computer", appId: "explorer" },
+  { name: "Navegador", kind: "shortcut", icon: "globe", appId: "browser" },
   { name: "Explorador", kind: "shortcut", icon: "folder-open", appId: "explorer" },
   { name: "Bloco de Notas", kind: "shortcut", icon: "text", appId: "notepad" },
   { name: "Calculadora", kind: "shortcut", icon: "calc", appId: "calculator" },
@@ -66,6 +67,25 @@ export class Desktop {
       this.#persist();
     }
     this.#trash = load(KEY_TRASH, []);
+    // Migração única: quem já usava o desktop recebe o atalho do Navegador uma vez.
+    try {
+      if (!localStorage.getItem("wd.desktop.browser.v1") && !this.#items.some((i) => i.appId === "browser")) {
+        const rows = this.#rows();
+        const taken = this.#occupied();
+        const cell = { x: 0, y: 0 };
+        outer: for (let x = 0; x < 24; x++) {
+          for (let y = 0; y < rows; y++) {
+            if (!taken.has(`${x},${y}`)) { cell.x = x; cell.y = y; break outer; }
+          }
+        }
+        this.#items.push({
+          id: uid(), name: "Navegador", kind: "shortcut", icon: "globe", appId: "browser",
+          x: cell.x, y: cell.y, created: nowIso(), modified: nowIso(), size: 0
+        });
+        localStorage.setItem("wd.desktop.browser.v1", "1");
+        this.#persist();
+      }
+    } catch { /* storage indisponível */ }
     this.#render();
     this.#bind();
   }

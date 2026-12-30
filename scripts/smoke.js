@@ -90,6 +90,56 @@ await new Promise((r) => setTimeout(r, 100));
 checks.push(["destravou: overlays removidos", !doc.querySelector(".wd-overlay")]);
 checks.push(["destravou: ícones no desktop", (doc.querySelector("#wd-desktop")?.children.length ?? 0) > 0]);
 
+// --- Navegador embutido: abre o app e exercita a navegação com abas. ---
+try {
+  const browserMod = (await import(new URL("../web/apps/browser/index.js", import.meta.url).href)).default;
+  const host = doc.createElement("div");
+  doc.body.appendChild(host);
+  let openedUrl = "";
+  window.open = (u) => { openedUrl = u; return {}; };
+  const inst = await browserMod.open(host, {
+    native: { isAndroid: false, plugin: () => null },
+    notify() {}
+  });
+  const click = (q) => host.querySelector(q)?.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+  const submitAddr = (v) => {
+    host.querySelector('[data-role="addr"]').value = v;
+    host.querySelector('[data-role="addr-form"]').dispatchEvent(new window.Event("submit", { bubbles: true, cancelable: true }));
+  };
+  const frameSrc = () => host.querySelector(".bw-page.active .bw-frame")?.getAttribute("src") || "";
+  const homeShown = () => host.querySelector(".bw-page.active")?.classList.contains("is-home") === true;
+
+  checks.push(["navegador: 1 aba na página inicial", host.querySelectorAll(".bw-tab").length === 1 && homeShown()]);
+
+  submitAddr("pt.wikipedia.org");
+  checks.push(["navegador: domínio virou https://", frameSrc().startsWith("https://pt.wikipedia.org")]);
+
+  submitAddr("vulcoes mais altos");
+  checks.push(["navegador: texto virou busca", frameSrc().startsWith("https://www.bing.com/search?q=")]);
+
+  click('[data-act="back"]');
+  checks.push(["navegador: voltar restaura a URL anterior", frameSrc().startsWith("https://pt.wikipedia.org")]);
+  click('[data-act="fwd"]');
+  checks.push(["navegador: avançar retorna à busca", frameSrc().startsWith("https://www.bing.com/search?q=")]);
+
+  click('[data-act="newtab"]');
+  checks.push(["navegador: nova aba abre na inicial", host.querySelectorAll(".bw-tab").length === 2 && homeShown()]);
+  click('[data-act="home"]');
+  checks.push(["navegador: botão início volta à inicial", homeShown()]);
+  host.querySelectorAll(".bw-tab")[0]?.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+  checks.push(["navegador: trocar de aba preserva a página", frameSrc().startsWith("https://www.bing.com/search?q=")]);
+
+  click('[data-act="star"]');
+  const bms = JSON.parse(window.localStorage.getItem("wd.browser.bookmarks.v1") || "[]");
+  checks.push(["navegador: estrela favorita a página", bms.some((b) => b.url.startsWith("https://www.bing.com/search")) && !!host.querySelector(".bw-chip")]);
+
+  click('[data-act="ext"]');
+  checks.push(["navegador: abrir fora chama window.open", openedUrl.startsWith("https://www.bing.com/search")]);
+  inst?.close?.();
+} catch (err) {
+  checks.push([`navegador: exceção (${err && err.message ? err.message : err})`, false]);
+}
+
 console.log("\n=== smoke: boot em jsdom (sem IndexedDB) ===");
 let fails = 0;
 for (const [name, ok] of checks) {

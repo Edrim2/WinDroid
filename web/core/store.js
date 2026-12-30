@@ -12,7 +12,7 @@ export const DEFAULTS = Object.freeze({
   username: "Usuário",
   language: "pt-BR",
   animations: true,
-  pinned: ["explorer", "notepad", "calculator", "paint", "gallery", "player", "settings"]
+  pinned: ["browser", "explorer", "notepad", "calculator", "paint", "gallery", "player", "settings"]
 });
 
 function read() {

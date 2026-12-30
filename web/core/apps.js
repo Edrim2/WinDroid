@@ -1,6 +1,7 @@
 /** Registro de aplicativos e jogos: nome, ícone, tamanho mínimo, abrir() e fechar(). */
 export const APPS = {
   explorer:   { id: "explorer",   name: "Explorador",          icon: "folder-open", minWidth: 460, minHeight: 320, group: "app" },
+  browser:    { id: "browser",    name: "Navegador",           icon: "globe",       minWidth: 520, minHeight: 380, group: "app" },
   notepad:    { id: "notepad",    name: "Bloco de Notas",      icon: "text",        minWidth: 380, minHeight: 280, group: "app" },
   calculator: { id: "calculator", name: "Calculadora",         icon: "calc",        minWidth: 280, minHeight: 360, group: "app" },
   paint:      { id: "paint",      name: "Paint",               icon: "paint",       minWidth: 460, minHeight: 360, group: "app" },

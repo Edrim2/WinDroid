@@ -1,5 +1,5 @@
 /* WinDroid — service worker: funciona offline após a primeira visita. */
-const VERSION = "windroid-v1";
+const VERSION = "windroid-v2";
 
 const PRECACHE = [
   "./",
@@ -40,6 +40,7 @@ const PRECACHE = [
   "./ui/toast.js",
   // aplicativos
   "./apps/explorer/index.js", "./apps/explorer/styles.css",
+  "./apps/browser/index.js", "./apps/browser/styles.css",
   "./apps/notepad/index.js", "./apps/notepad/styles.css",
   "./apps/calculator/index.js", "./apps/calculator/styles.css",
   "./apps/paint/index.js", "./apps/paint/styles.css",

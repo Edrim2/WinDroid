@@ -70,7 +70,11 @@ const PATHS = {
   "app-grid": `<rect x="3.5" y="3.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.7"/>`,
   pin: `<path d="m9 3 6 6-2 2 1 6-4-4-4 4 1-6-2-2 6-6" fill="var(--icon-fill, rgba(255,190,80,.2))" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>`,
   move: `<path d="M12 3v18M3 12h18m-4-4 4 4-4 4M7 8l-4 4 4 4M8 7l4-4 4 4m-8 10 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`,
-  sparkles: `<path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Zm6.5 11 .8 2.2L21.5 17l-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2ZM5 14l.7 1.8L7.5 16.5l-1.8.7L5 19l-.7-1.8-1.8-.7 1.8-.7L5 14Z" fill="var(--icon-fill, rgba(255,210,100,.28))" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>`
+  sparkles: `<path d="m12 3 1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3Zm6.5 11 .8 2.2L21.5 17l-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2ZM5 14l.7 1.8L7.5 16.5l-1.8.7L5 19l-.7-1.8-1.8-.7 1.8-.7L5 14Z" fill="var(--icon-fill, rgba(255,210,100,.28))" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>`,
+  globe: `<circle cx="12" cy="12" r="9" fill="var(--icon-fill, rgba(100,180,255,.18))" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".75"/><path d="M3.2 9h17.6M3.2 15h17.6" stroke="currentColor" stroke-width="1.5" opacity=".75"/>`,
+  home: `<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-8Z" fill="var(--icon-fill, rgba(255,190,80,.2))" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>`,
+  star: `<path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z" fill="var(--icon-fill, rgba(255,210,90,.18))" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>`,
+  external: `<path d="M14 4h6v6M20 4 11 13M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
 };
 
 /** Retorna o SVG de um ícone. size em px; title opcional para acessibilidade. */
