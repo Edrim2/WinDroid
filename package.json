@@ -16,5 +16,8 @@
     "@capacitor/android": "^6.2.0",
     "@capacitor/cli": "^6.2.0",
     "jsdom": "^31.3.0"
+  },
+  "dependencies": {
+    "@capacitor/browser": "^6.0.6"
   }
 }
